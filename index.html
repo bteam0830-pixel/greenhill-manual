@@ -48,6 +48,7 @@
   :root[data-facility="mihama"]  { --green: #227A46; --green-soft: #359860; --brass: #4FAE6C; --brass-soft: #74C48C; --brass-wash: #E7F5EC; }
   :root[data-facility="annex"]   { --green: #9A6A17; --green-soft: #B78527; --brass: #C79A4A; --brass-soft: #D6B36E; --brass-wash: #FBF1DE; }
   :root[data-facility="gardens"] { --green: #6C8A22; --green-soft: #86A835; --brass: #9CBE4A; --brass-soft: #B2CE6E; --brass-wash: #F3F7E0; }
+  :root[data-facility="agency"]  { --green: #B85C7A; --green-soft: #CD7B96; --brass: #DB93AC; --brass-soft: #E5AABE; --brass-wash: #FBEEF2; }
 
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink);
@@ -678,6 +679,33 @@ const TODO_LIST = [
   { facility:['mihama','annex','gardens'], groupId:'safety', title:'火災報知器の操作手順を確認・追記',
     reason:'火災対応マニュアルは駅前の操作手順で作成済みだが、美浜・アネックス・ガーデンズの設備が同じ機種・手順か未確認。',
     priority:'mid', status:'未着手' },
+  { facility:'agency', groupId:'agency-sales', title:'営業カテゴリーの内容作成（サービス内容・契約までの流れ・料金体系・営業資料・オーナー向けFAQ）',
+    reason:'運営代行事業の新規立ち上げに伴い、営業関連マニュアルが全て未作成。',
+    priority:'high', status:'未着手' },
+  { facility:'agency', groupId:'agency-launch', title:'新規物件立ち上げカテゴリーの内容作成',
+    reason:'開業までの流れ・必要な手続き・備品一覧・OTA登録・撮影/ページ作成・開業チェックリストが全て未作成。',
+    priority:'high', status:'未着手' },
+  { facility:'agency', groupId:'agency-ops', title:'運営管理カテゴリーの内容作成',
+    reason:'予約管理・ゲスト対応・清掃管理・レビュー対応・備品管理・トラブル対応・売上管理が全て未作成。',
+    priority:'high', status:'未着手' },
+  { facility:'agency', groupId:'agency-ops', title:'請求書作成マニュアルへ物件ごとの請求方法を追記',
+    reason:'請求書作成マニュアルの流れ・確認方法は作成済みだが、各物件の契約書を確認できておらず、施設ごとの請求項目・計算方法が未整理。清掃回数の不一致時の対応ルールも未確認。',
+    priority:'high', status:'未着手' },
+  { facility:'agency', groupId:'agency-owner', title:'オーナー対応カテゴリーの内容作成',
+    reason:'月次報告・定期連絡・クレーム対応・改善提案が全て未作成。',
+    priority:'mid', status:'未着手' },
+  { facility:'agency', groupId:'agency-system', title:'システムカテゴリーの内容作成（Airbnb・Booking.com・楽天お宿・ねっぱん等）',
+    reason:'運営代行で利用する各予約サイト・ツールの操作マニュアルが全て未作成。',
+    priority:'mid', status:'未着手' },
+  { facility:'agency', groupId:'agency-legal', title:'法令・届出カテゴリーの内容作成（旅館業法・消防・保健所・ゴミ処理・各種届出）',
+    reason:'民泊運営に必要な法令・行政手続き関連のマニュアルが全て未作成。',
+    priority:'high', status:'未着手' },
+  { facility:'agency', groupId:'agency-clean', title:'清掃カテゴリーの内容作成（品質基準・チェックリスト・研修・写真報告）',
+    reason:'運営代行物件向けの清掃基準・手順が未作成（ホテル向けの清掃マニュアルとは別に必要）。',
+    priority:'mid', status:'未着手' },
+  { facility:'agency', groupId:'agency-admin', title:'総務カテゴリーの内容作成（契約書・各種テンプレート・社内ルール）',
+    reason:'運営代行事業の総務関連マニュアルが全て未作成。',
+    priority:'normal', status:'未着手' },
 ];
 
 function todoAppliesTo(td, facilityId){
@@ -1990,6 +2018,192 @@ const DATA = [
    { id:'todo-list', title:'後からやることリスト（マニュアル整備）', dept:'総務', hotel:'全店', fmt:'Index', src:'（システム内で管理・原本ファイルはありません）', prio:'normal', todoList:true,
      lead:'業務自体は必要だが、他施設ではまだマニュアルが無い、または既存の他施設マニュアルをそのまま流用できない項目の一覧です。「管理者確認」（分類判断に迷うもの）とは別に、こちらは「作成待ちの新規マニュアル」を管理します。' },
  ]},
+
+
+ { id:'agency-sales', title:'営業', icon:'receipt', items:[
+   { id:'agency-sales-service', title:'サービス内容', dept:'営業', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'サービス内容の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-sales-flow', title:'契約までの流れ', dept:'営業', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'契約までの流れの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-sales-pricing', title:'料金体系', dept:'営業', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'料金体系の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-sales-materials', title:'営業資料', dept:'営業', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'営業資料の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-sales-faq', title:'よくある質問（オーナー向け）', dept:'営業', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'よくある質問（オーナー向け）の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+ ]},
+
+ { id:'agency-launch', title:'新規物件立ち上げ', icon:'checks', items:[
+   { id:'agency-launch-flow', title:'開業までの流れ', dept:'新規物件立ち上げ', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'開業までの流れの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-launch-procedures', title:'必要な手続き', dept:'新規物件立ち上げ', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'必要な手続きの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-launch-supplies', title:'必要備品一覧', dept:'新規物件立ち上げ', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'必要備品一覧の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-launch-ota', title:'OTA登録', dept:'新規物件立ち上げ', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'OTA登録の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-launch-photo', title:'撮影・ページ作成', dept:'新規物件立ち上げ', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'撮影・ページ作成の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-launch-checklist', title:'開業チェックリスト', dept:'新規物件立ち上げ', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'開業チェックリストの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+ ]},
+
+ { id:'agency-ops', title:'運営管理', icon:'system', items:[
+   { id:'agency-ops-reservation', title:'予約管理', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'予約管理の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-ops-guest', title:'ゲスト対応', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'ゲスト対応の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-ops-cleaning', title:'清掃管理', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'清掃管理の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-ops-review', title:'レビュー対応', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'レビュー対応の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-ops-supplies', title:'備品管理', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'備品管理の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-ops-trouble', title:'トラブル対応', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'トラブル対応の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-ops-sales', title:'売上管理', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'売上管理の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-invoice', title:'請求書作成マニュアル', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'社内確認事項（契約書・請求書の確認が必要）', prio:'high',
+     lead:'毎月のオーナー様への請求書作成手順です。契約内容は物件ごとに異なるため、実際の作成時は必ず対象物件の契約書を確認してください。',
+     blocks:[
+       {type:'h', ico:'checks', text:'月次請求書作成の流れ'},
+       {type:'steps', items:[
+         {t:'① 契約書の確認', d:'対象物件の契約書を確認し、請求項目（運営代行料・清掃費・リネン代・消耗品・その他）と、それぞれの計算方法を確認する。'},
+         {t:'② 売上の確認', d:'Miyako「全館日報」で対象物件・対象期間の売上を確認する（下記「売上確認方法」参照）。'},
+         {t:'③ 清掃回数の確認', d:'LINE WORKS「民泊運営代行」グループ内のカレンダーで対象月の清掃回数を確認する。'},
+         {t:'④ 清掃回数の突合', d:'カレンダーの回数だけで判断せず、実際の予約システムでも清掃回数が一致しているか必ず確認する。'},
+         {t:'⑤ 請求書の作成', d:'①〜④で確認した内容をもとに、物件ごとの請求方法に従って請求書を作成する。'},
+         {t:'⑥ 送付', d:'内容を確認のうえ、オーナー様へ請求書を送付する。'},
+       ]},
+       {type:'callout', kind:'crit', title:'確認漏れ防止', body:'①〜④の確認を全て終えてから⑤の作成に進むこと。特に清掃回数はカレンダーと予約システムの両方を必ず確認し、一致しない場合は作成前に原因を確認する。'},
+
+       {type:'h', ico:'receipt', text:'売上確認方法（Miyako「全館日報」）'},
+       {type:'steps', items:[
+         {t:'全館日報を開く', d:'Miyakoにログインし、全館日報の画面を開く。'},
+         {t:'対象施設を選択', d:'請求対象の物件を選択する。'},
+         {t:'対象期間を指定', d:'請求対象の期間（日付）を指定する。'},
+         {t:'売上を確認', d:'表示された売上金額を確認する。'},
+       ]},
+       {type:'callout', kind:'warn', title:'税抜／税込について', body:'請求書作成時は基本的に税抜売上を使用する認識です。ただし、この点は物件ごとの契約書および実際に発行している請求書も必ず確認し、現在の運用が異なる場合はそちらを優先してください。'},
+
+       {type:'h', ico:'clean', text:'清掃回数の確認方法'},
+       {type:'bullets', items:['LINE WORKS「民泊運営代行」グループ内のカレンダーで、対象月の清掃回数を確認する','カレンダーの回数だけで判断せず、実際の予約システム上の清掃回数とも突合する','両方を確認したうえで請求書を作成する（どちらか一方のみでの判断はしない）']},
+       {type:'callout', kind:'crit', title:'回数が一致しない場合', body:'カレンダーと予約システムで清掃回数が一致しない場合の対応ルールは、今回確認できませんでした。下記「確認事項」を参照してください。'},
+
+       {type:'h', ico:'building', text:'施設ごとの請求方法'},
+       {type:'callout', kind:'warn', title:'現時点では未整理', body:'物件ごとに契約書の内容（請求項目・計算方法）が異なりますが、今回は契約書そのものを確認できていないため、具体的な金額・計算式は記載していません。契約書を確認できた物件から、以下の項目で順次整理してください。'},
+       {type:'bullets', items:['請求項目（運営代行料・清掃費・リネン代・消耗品・その他）','各項目の計算方法','売上確認方法（物件ごとに差異があれば）','清掃費の計算方法（清掃回数×単価等）','注意事項（物件固有の特記事項）']},
+
+       {type:'h', ico:'alert', text:'確認事項'},
+       {type:'bullets', items:[
+         '各運営代行物件の契約書の内容（請求項目・計算方法）が未確認のため、施設ごとの請求方法を具体的に記載できていません',
+         '請求書作成時に「税抜」「税込」どちらを使用するかは、契約書・実際の請求書で最終確認が必要です（今回は「税抜という認識」とのことでしたが、断定はしていません）',
+         'LINE WORKSカレンダーと予約システムで清掃回数が一致しない場合の対応ルールが不明です',
+         '現在運営代行の対象となっている物件の一覧（物件名）が未確認です',
+       ]},
+     ]},
+ ]},
+
+ { id:'agency-owner', title:'オーナー対応', icon:'user', items:[
+   { id:'agency-owner-monthly', title:'月次報告', dept:'オーナー対応', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'月次報告の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-owner-contact', title:'定期連絡', dept:'オーナー対応', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'定期連絡の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-owner-complaint', title:'クレーム対応', dept:'オーナー対応', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'クレーム対応の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-owner-improve', title:'改善提案', dept:'オーナー対応', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'改善提案の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+ ]},
+
+ { id:'agency-system', title:'システム', icon:'system', items:[
+   { id:'agency-system-airbnb', title:'Airbnb', dept:'システム', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'Airbnbの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-system-booking', title:'Booking.com', dept:'システム', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'Booking.comの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-system-rakuten', title:'楽天お宿', dept:'システム', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'楽天お宿の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-system-neppan', title:'ねっぱん', dept:'システム', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'ねっぱんの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-system-other', title:'その他利用ツール', dept:'システム', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'その他利用ツールの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+ ]},
+
+ { id:'agency-legal', title:'法令・届出', icon:'doc', items:[
+   { id:'agency-legal-ryokan', title:'旅館業法', dept:'法令・届出', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'旅館業法の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-legal-fire', title:'消防', dept:'法令・届出', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'消防の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-legal-health', title:'保健所', dept:'法令・届出', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'保健所の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-legal-waste', title:'ゴミ処理', dept:'法令・届出', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'ゴミ処理の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-legal-filings', title:'各種届出', dept:'法令・届出', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'各種届出の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+ ]},
+
+ { id:'agency-clean', title:'清掃', icon:'clean', items:[
+   { id:'agency-clean-standard', title:'清掃品質基準', dept:'清掃', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'清掃品質基準の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-clean-checklist', title:'チェックリスト', dept:'清掃', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'チェックリストの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-clean-training', title:'研修', dept:'清掃', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'研修の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-clean-photo', title:'写真報告', dept:'清掃', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'写真報告の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+ ]},
+
+ { id:'agency-admin', title:'総務', icon:'briefcase', items:[
+   { id:'agency-admin-contract', title:'契約書', dept:'総務', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'契約書の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-admin-template', title:'各種テンプレート', dept:'総務', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'各種テンプレートの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+   { id:'agency-admin-rules', title:'社内ルール', dept:'総務', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
+     lead:'社内ルールの内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
+     blocks:[]},
+ ]},
+
+ { id:'agency-todo', title:'後からやることリスト', icon:'list', items:[
+   { id:'agency-todo-list', title:'後からやることリスト（マニュアル整備）', dept:'運営代行', hotel:'運営代行', fmt:'Index', src:'（システム内で管理・原本ファイルはありません）', prio:'normal', todoList:true,
+     lead:'運営代行で、業務自体は必要だが、まだマニュアルが無い項目の一覧です。' },
+ ]},
 ];
 
 /* ============ English layer ============ */
@@ -2230,8 +2444,9 @@ const DOC_EN = {
       ['Sites managed per property','Password change tracking','Support contacts per site']) },
 };
 
-const CAT_EN = { front:'Guest Service', 'front-ops':'Front Desk Operations', meals:'Breakfast & Dinner', cafe:'Café Operations', system:'Hotel System', 'annex-system':'System Operations (BusinessBrain / Acomo / Keycafe)', facilities:'Facilities & Maintenance', notices:'Notices & In-room Info', clean:'Housekeeping', safety:'Emergency Response', hr:'Human Resources', account:'Accounting', admin:'General Affairs' };
-const HOTEL_EN = { '駅前':'Ekimae', '美浜':'Mihama', 'アネックス':'Annex', 'ガーデンズ':'Gardens', '全店':'All sites', '駅前・美浜':'Ekimae & Mihama', '駅前・アネックス':'Ekimae & Annex', '美浜・ガーデンズ':'Mihama & Gardens' };
+const CAT_EN = { front:'Guest Service', 'front-ops':'Front Desk Operations', meals:'Breakfast & Dinner', cafe:'Café Operations', system:'Hotel System', 'annex-system':'System Operations (BusinessBrain / Acomo / Keycafe)', facilities:'Facilities & Maintenance', notices:'Notices & In-room Info', clean:'Housekeeping', safety:'Emergency Response', hr:'Human Resources', account:'Accounting', admin:'General Affairs',
+  'agency-sales':'Sales', 'agency-launch':'New Property Launch', 'agency-ops':'Operations Management', 'agency-owner':'Owner Relations', 'agency-system':'Agency Systems', 'agency-legal':'Legal & Filings', 'agency-clean':'Agency Housekeeping', 'agency-admin':'Agency General Affairs', 'agency-todo':'To-do List' };
+const HOTEL_EN = { '駅前':'Ekimae', '美浜':'Mihama', 'アネックス':'Annex', 'ガーデンズ':'Gardens', '運営代行':'Agency', '全店':'All sites', '駅前・美浜':'Ekimae & Mihama', '駅前・アネックス':'Ekimae & Annex', '美浜・ガーデンズ':'Mihama & Gardens' };
 
 const UI = {
   ja: {
@@ -2269,6 +2484,7 @@ const FACILITIES = [
   { id:'ekimae', ja:'グリーンヒル御坊駅前', en:'Green Hill Gobo Ekimae', shortJa:'駅前', shortEn:'Ekimae' },
   { id:'annex', ja:'グリーンヒル御坊アネックス', en:'Green Hill Gobo Annex', shortJa:'アネックス', shortEn:'Annex' },
   { id:'gardens', ja:'ガーデンズMIHAMA（民泊）', en:'Gardens MIHAMA (Vacation Rental)', shortJa:'ガーデンズ', shortEn:'Gardens' },
+  { id:'agency', ja:'運営代行（Green Hill Partners）', en:'Property Management Agency (Green Hill Partners)', shortJa:'運営代行', shortEn:'Agency' },
 ];
 let currentFacility = 'ekimae';
 
@@ -2278,6 +2494,7 @@ function hotelToFacilities(hotel){
   if(hotel==='美浜') return ['mihama'];
   if(hotel==='アネックス') return ['annex'];
   if(hotel==='ガーデンズ') return ['gardens'];
+  if(hotel==='運営代行') return ['agency']; // ホテル4施設とは別事業（Green Hill Partnersの民泊運営代行）
   if(hotel==='全店') return ['ekimae','mihama','annex']; // 従来の3施設共通
   return [];
 }
@@ -2654,11 +2871,12 @@ function renderTodoList(group, it){
     '<span class="tag fmt">'+IC.checks+(LANG==='en'?'To-do list':'後からやることリスト')+'</span></div>';
   h += '<p class="lead">'+escapeHtml(it.lead)+'</p>';
 
-  if(TODO_LIST.length === 0){
+  const relevant = TODO_LIST.filter(td => todoAppliesTo(td, currentFacility));
+  if(relevant.length === 0){
     h += '<div class="facility-empty" style="padding:30px 18px;text-align:left;"><div class="fe-d">'+
       (LANG==='en' ? 'Nothing on the list right now.' : '現在、登録されている項目はありません。')+'</div></div>';
   } else {
-    TODO_LIST.forEach(td => {
+    relevant.forEach(td => {
       const prio = PRIO_LABEL[td.priority] || PRIO_LABEL.normal;
       const facilities = Array.isArray(td.facility) ? td.facility : [td.facility];
       const facilityBadges = facilities.map(f => '<span class="tc-facility">'+escapeHtml(facilityLabel(f, true))+'</span>').join(' ');
