@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>グリーンヒル 業務マニュアル</title>
 <style>
@@ -142,10 +143,40 @@
   .menu-btn { width: 40px; height: 40px; border: 1px solid var(--line); background: var(--surface);
     border-radius: 10px; cursor: pointer; display: grid; place-items: center; color: var(--ink); }
   .menu-btn svg { width: 20px; height: 20px; }
+  .home-btn { width: 40px; height: 40px; border: 1px solid var(--line); background: var(--surface);
+    border-radius: 10px; cursor: pointer; display: grid; place-items: center; color: var(--ink); }
+  .home-btn svg { width: 19px; height: 19px; }
+  .home-btn:hover { background: var(--line-soft); }
   .topbar .tb-title { font-family: var(--serif); font-weight: 600; font-size: 15px; }
 
   .content { flex: 1; overflow-y: auto; }
   .doc { max-width: 768px; margin: 0 auto; padding: 44px 40px 96px; }
+
+  /* ---- ホーム画面（施設選択→カテゴリー選択→マニュアル選択） ---- */
+  .home { max-width: 760px; margin: 0 auto; padding: 48px 40px 96px; }
+  .home-back { display: inline-flex; align-items: center; gap: 6px; border: none; background: none;
+    color: var(--ink-soft); font-size: 13px; cursor: pointer; padding: 0; margin-bottom: 18px; font-family: var(--sans); }
+  .home-back:hover { color: var(--brass); }
+  .home-back svg { width: 15px; height: 15px; transform: scaleX(-1); }
+  .home-step { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); font-weight: 700; margin-bottom: 10px; }
+  .home h1 { font-family: var(--serif); font-weight: 600; font-size: 27px; margin: 0 0 8px; color: var(--ink); }
+  .home-sub { font-size: 14px; color: var(--ink-soft); margin: 0 0 32px; }
+  .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .home-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    padding: 22px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
+    cursor: pointer; text-align: left; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .home-card:hover { border-color: var(--brass); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .home-card-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--green); color: #FBEAEA;
+    display: grid; place-items: center; flex-shrink: 0; }
+  .home-card-ico svg { width: 21px; height: 21px; }
+  .home-card-title { font-family: var(--serif); font-weight: 600; font-size: 16.5px; color: var(--ink); }
+  .home-card-count { font-size: 12px; color: var(--ink-faint); }
+  .home-list { display: flex; flex-direction: column; gap: 8px; }
+  .home-list-item { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+    cursor: pointer; text-align: left; font-size: 15px; color: var(--ink); font-family: var(--sans); transition: border-color .15s, background .15s; }
+  .home-list-item:hover { border-color: var(--brass); background: var(--line-soft); }
+  .home-list-item .hli-hotel { font-size: 12px; color: var(--ink-faint); flex-shrink: 0; }
 
   .crumb { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-faint);
     margin-bottom: 16px; letter-spacing: .03em; }
@@ -353,6 +384,8 @@
     .doc { padding: 26px 18px 80px; }
     .doc h1 { font-size: 26px; line-height: 1.4; }
     .doc h2 { font-size: 19px; margin: 30px 0 12px; }
+    .home { padding: 30px 18px 80px; }
+    .home-grid { grid-template-columns: 1fr; }
   }
 
   /* ============================================================
@@ -364,6 +397,9 @@
 
     /* ---- 本文：画面幅を近くまで使い、余白を最小限に ---- */
     .doc { padding: 22px 14px 90px; max-width: 100%; }
+    .home { padding: 22px 14px 90px; max-width: 100%; }
+    .home h1 { font-size: 22px; }
+    .home-grid { grid-template-columns: 1fr; }
     .crumb { font-size: 13px; margin-bottom: 12px; }
     .doc h1 { font-size: 26px; line-height: 1.35; margin-bottom: 14px; }
     .doc h2 { font-size: 21px; margin: 30px 0 14px; gap: 12px; }
@@ -401,6 +437,8 @@
     .topbar .tb-title { font-size: 17px; }
     .menu-btn { width: 48px; height: 48px; border-radius: 12px; }
     .menu-btn svg { width: 25px; height: 25px; }
+    .home-btn { width: 48px; height: 48px; border-radius: 12px; }
+    .home-btn svg { width: 23px; height: 23px; }
     .sidebar-close { width: 46px; height: 46px; }
     .sidebar-close svg { width: 20px; height: 20px; }
     .brand { padding: 18px 16px 14px; }
@@ -521,6 +559,9 @@
     <div class="topbar">
       <button class="menu-btn" id="menuBtn" aria-label="menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+      <button class="home-btn" id="homeBtn" aria-label="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01"/><path d="M9 12h.01"/><path d="M9 15h.01"/><path d="M15 9h.01"/><path d="M15 12h.01"/><path d="M15 15h.01"/></svg>
       </button>
       <span class="tb-title">業務マニュアル</span>
     </div>
@@ -667,15 +708,6 @@ const TODO_LIST = [
   { facility:'mihama', groupId:'cafe', title:'スタワクプラス運営マニュアル・チェックリストの内容確認',
     reason:'駅前のスタワクカフェ向け内容を名称のみ置き換えて暫定作成したもの。マシンの機種・点検時刻・清掃周期など、美浜スタワクプラス固有の運用と相違がないか現地で確認・修正が必要。',
     priority:'mid', status:'未着手' },
-  { facility:'ekimae', groupId:'meals', title:'朝食提供 内容作成',
-    reason:'朝食の料理提供・準備・片付けに関する手順が未整備（カフェのコーヒーマシン運用とは別に必要）。',
-    priority:'normal', status:'未着手' },
-  { facility:'ekimae', groupId:'meals', title:'夕食提供 内容作成',
-    reason:'夕食（お弁当）の提供に関する手順が未整備。',
-    priority:'normal', status:'未着手' },
-  { facility:'mihama', groupId:'meals', title:'夕食提供 内容作成',
-    reason:'夕食（家庭料理・日曜弁当）の提供に関する手順が未整備。',
-    priority:'normal', status:'未着手' },
   { facility:['mihama','annex','gardens'], groupId:'safety', title:'火災報知器の操作手順を確認・追記',
     reason:'火災対応マニュアルは駅前の操作手順で作成済みだが、美浜・アネックス・ガーデンズの設備が同じ機種・手順か未確認。',
     priority:'mid', status:'未着手' },
@@ -1143,23 +1175,114 @@ const DATA = [
  ]},
 
  { id:'meals', title:'朝食・夕食', icon:'coffee', items:[
-   { id:'meal-breakfast-ekimae', title:'朝食提供', dept:'朝食・夕食', hotel:'駅前', fmt:'Word', src:'（未作成）', prio:'normal',
-     lead:'朝食提供の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
-     blocks:[]},
-   { id:'meal-dinner-ekimae', title:'夕食提供', dept:'朝食・夕食', hotel:'駅前', fmt:'Word', src:'（未作成）', prio:'normal',
-     lead:'夕食提供の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
-     blocks:[]},
-   { id:'meal-breakfast-mihama', title:'朝食提供', dept:'朝食・夕食', hotel:'美浜', fmt:'Word', src:'楽天トラベル公式掲載「500円朝食プチバイキング」ページをもとに作成', prio:'normal',
-     lead:'美浜1階喫茶店にて提供する朝食プチバイキングの内容です。楽天トラベルの公式ページに基づいています。',
+   { id:'meal-breakfast-ekimae', title:'朝食提供', dept:'朝食・夕食', hotel:'駅前', fmt:'Word', src:'朝食時やることリスト.docx／朝食清掃表.xlsx', prio:'normal',
+     lead:'駅前1階スタワクカフェでの朝食業務の流れです。出勤から最終確認まで時系列で整理しています。',
      blocks:[
-       {type:'callout', kind:'info', title:'基本情報', body:'営業時間 6:30〜9:00。料金500円（3才までは無料）。和食・洋食のプチバイキング形式。'},
+       {type:'h', ico:'checks', text:'出勤後'},
+       {type:'steps', items:[
+         {t:'手洗い・消毒', d:'作業前に手洗い・消毒を行う。'},
+         {t:'空調確認', d:'朝食会場・厨房の空調をつける。'},
+       ]},
+       {type:'h', ico:'coffee', text:'朝食準備'},
+       {type:'steps', items:[
+         {t:'コーヒーマシンの準備', d:'紙フィルターを確認する。最終的に必ずコインを入れて動作確認と味チェックを行う。'},
+         {t:'味噌汁・調味料等の準備', d:'お味噌汁を作る。お漬物・お冷・グラスなど、出し忘れがないか確認する。'},
+         {t:'開店準備', d:'6:30までに入口の鍵を開け、入店音をONにする。タブレットでBGMをつける。'},
+       ]},
+       {type:'h', ico:'checks', text:'朝食提供中（6:30〜）'},
+       {type:'bullets', items:['提供しつつ洗い物を行う','翌日準備を並行して進める','前に出している物が少なくなっていたら随時補充する']},
+       {type:'h', ico:'checks', text:'朝食終了後（9:00〜）'},
+       {type:'bullets', items:['片付け・掃除を行う','BGMをスタワク用に切り替え、入店音をOFFにする']},
+       {type:'h', ico:'list', text:'翌日準備'},
+       {type:'bullets', items:['野菜（タッパー1つ分は必ず作っておく）','サラダ・煮物は翌日分を開封してタッパーへ入れておく','肉団子を解凍する','漬物・みそ・しょうゆ・ジャム・バターなど調味料を補充する','食材の在庫確認・賞味期限確認を行う']},
+       {type:'h', ico:'clean', text:'清掃（9:00〜・毎日行う内容）'},
+       {type:'bullets', items:['シンク・IH・厨房床（水を流す）','カフェテーブル','床（掃き掃除後、モップで水拭き）','トイレ','マシン周り','床のモップ掛け（玄関周り）','トイレ・手洗い場の清掃（玄関周り）','溝・床の掃除（キッチン、ブラシでこする）']},
+       {type:'h', ico:'clean', text:'2〜3日に1回程度の清掃'},
+       {type:'bullets', items:['窓（虫やごみ）外側','クモの巣']},
+       {type:'h', ico:'clean', text:'週1回程度の清掃'},
+       {type:'bullets', items:['調味料容器（醤油・こしょう）','窓（内側）','ブラインド','冷蔵庫（水販売の）','看板拭き','冷蔵庫掃除（キッチン）','製氷機フィルター','冷蔵庫パッキン','食器棚掃除','まな板・包丁・ピーラーの漂白']},
+       {type:'h', ico:'clean', text:'月1回必ず行う清掃'},
+       {type:'bullets', items:['排水溝（鉄板を開けてゴミを取り、薬剤を入れる）']},
+       {type:'h', ico:'clean', text:'3ヶ月に1回程度の清掃'},
+       {type:'bullets', items:['エアコン掃除（玄関周り）','エアコン掃除（キッチン）']},
+       {type:'callout', kind:'info', title:'カフェ清掃表について', body:'上記は駅前の朝食清掃表（毎日／2〜3日に1回／週1回／月1回／3か月に1回）をもとにしています。コーヒーマシン本体の詳細な清掃手順は「カフェ運営＞運営マニュアル」を参照。基本的に、翌日に足りなさそうな物は補充しておく。'},
+       {type:'h', ico:'checks', text:'最終確認'},
+       {type:'bullets', items:['コーヒーマシンのコインを回収する','厨房のエアコンをOFFにする','不要な照明をOFFにする','ガスの元栓・コンセント類の切り忘れがないか最終チェックする']},
+       {type:'callout', kind:'warn', title:'確認事項', body:'「BGM切替」「入店音ON/OFF」の運用は駅前資料に記載がありますが、美浜に同様の設備・運用があるかは確認できていません。'},
+     ]},
+   { id:'meal-dinner-ekimae', title:'夕食提供', dept:'朝食・夕食', hotel:'駅前', fmt:'Word', src:'夕食.docx', prio:'normal',
+     lead:'駅前の夕食（お弁当）の発注から受け渡しまでの流れです。',
+     blocks:[
+       {type:'h', ico:'phone', text:'発注'},
+       {type:'callout', kind:'info', title:'発注先と曜日', body:'前週に、カレンダーとシステムの数を確認したうえで発注する。火曜・水曜は「まんまや ひろこ」（LINEでやり取り。川口さんが対応）、それ以外の曜日は「花ごぼう」（電話）で注文する。'},
+       {type:'callout', kind:'tip', title:'まんまやとのやり取りがLINEな理由', body:'電話だと聞き忘れられることが多々あったため、証拠を残す目的でLINEでやり取りしている。'},
+       {type:'callout', kind:'warn', title:'定休日', body:'花ごぼう＝火曜（たまに水曜も）。まんまやひろこ＝日曜・祝日。'},
+       {type:'h', ico:'calendar', text:'カレンダー・システムの確認'},
+       {type:'steps', items:[
+         {t:'発注後の記録', d:'注文したらカレンダーへ赤丸を付ける。'},
+         {t:'追加・変更の確認', d:'カレンダーに赤丸が付いている日は発注済みのため、追加やキャンセルがあれば即時電話で変更する（まんまやの場合は川口さんへ連絡、または直接まんまやへ電話）。'},
+       ]},
+       {type:'h', ico:'receipt', text:'納品・支払い'},
+       {type:'steps', items:[
+         {t:'納品', d:'午後5時頃に納品される。'},
+         {t:'支払い', d:'代金の支払いがあればレジからお金を出す（領収書はレジに入れておく）。'},
+       ]},
+       {type:'h', ico:'building', text:'保管'},
+       {type:'bullets', items:['刺身などの生ものがある場合は冷蔵庫へ保管する','それ以外は涼しい場所で保管する']},
+       {type:'h', ico:'key', text:'お客様への受け渡し'},
+       {type:'bullets', items:['お客様のチェックイン時にお渡しする','先にチェックインされているお客様には、午前5時30分頃フロントへ取りに来ていただくよう、チェックイン時に伝えておく']},
+     ]},
+   { id:'meal-breakfast-mihama', title:'朝食提供', dept:'朝食・夕食', hotel:'美浜', fmt:'Word', src:'現場資料（美浜）／楽天トラベル公式掲載「500円朝食プチバイキング」ページをもとに作成', prio:'normal',
+     lead:'美浜1階喫茶店での朝食業務の流れです。駅前と同じ構成（出勤後→朝食準備→提供中→終了後→翌日準備）で整理しています。',
+     blocks:[
+       {type:'h', ico:'checks', text:'出勤後（6:00〜）'},
+       {type:'steps', items:[
+         {t:'手洗い・消毒', d:'作業前に手洗い・消毒を行う。'},
+         {t:'炊飯の確認', d:'炊飯器のご飯が炊けているか、硬さ・量を確認する。'},
+         {t:'開場準備', d:'朝食会場・厨房の電気・エアコンをつける。'},
+       ]},
+       {type:'h', ico:'coffee', text:'朝食準備'},
+       {type:'steps', items:[
+         {t:'汁物の準備', d:'味噌汁・茶粥を作る。'},
+         {t:'テーブルセット', d:'各テーブルに醤油・つまようじ・塩コショウのトレーを置く。'},
+         {t:'セルフコーナーの用意', d:'お客様セルフの水・牛乳・ヨーグルト・パン・漬物・湯沸かしポット・コップ・お味噌汁・お椀などを前に並べる。'},
+         {t:'コーヒーマシンの確認', d:'コーヒーマシン・製氷機の正常作動を確認する（紙フィルターの確認も行う。駅前と同様）。'},
+         {t:'最終確認', d:'会場全体を清掃し（机を拭く等）、最終確認を行う。'},
+       ]},
+       {type:'h', ico:'checks', text:'朝食提供中（6:30〜）'},
+       {type:'steps', items:[
+         {t:'ご挨拶', d:'ご来場のお客様へ明るく挨拶する。'},
+         {t:'朝食券の受け取り', d:'お客様から朝食券を受け取る。'},
+         {t:'調理・提供', d:'目玉焼きを作り、ワンプレート（目玉焼き・サラダ・ウインナー）に盛り付けてお客様のテーブルに提供する。コーヒーサービスコインをお渡しし、使い方を説明する。'},
+         {t:'随時対応', d:'セルフコーナーの飲み物・食べ物を随時補充し、使用済みの食器を洗う。'},
+       ]},
+       {type:'h', ico:'checks', text:'朝食終了後（9:30〜）'},
+       {type:'bullets', items:['食器洗浄・片付けを行う','テーブル・椅子を拭き上げる','コーヒーマシンを洗浄し、コーヒー豆・ミルク・シロップ・コップ等を補充する','食材の在庫確認・賞味期限確認を行う','コーヒーマシンのコインを回収する']},
+       {type:'h', ico:'list', text:'翌日準備'},
+       {type:'bullets', items:['翌日のサラダ・みそ汁の具を準備する']},
+       {type:'callout', kind:'info', title:'基本情報（ゲスト向け）', body:'営業時間 6:30〜9:00。料金500円（3才までは無料）。和食・洋食のプチバイキング形式。'},
        {type:'h', ico:'coffee', text:'提供内容'},
        {type:'bullets', items:['炊き立てのご飯、地元こだわり卵の目玉焼き','和歌山茶粥','お漬物、地元の金山寺味噌','温かいお味噌汁','種類豊富なジャム（パン・ヨーグルト用）','パン各種（お好きなだけ）']},
        {type:'callout', kind:'tip', title:'料金の確認', body:'500円で確定（社内確認済み）。楽天トラベルの古い口コミに見られた「100円」という記載は現行のものではない。'},
+       {type:'callout', kind:'warn', title:'確認事項', body:'駅前で行っている「BGM切替」「入店音ON/OFF」の運用が美浜にもあるかは確認できていません。'},
      ]},
-   { id:'meal-dinner-mihama', title:'夕食提供', dept:'朝食・夕食', hotel:'美浜', fmt:'Word', src:'（未作成）', prio:'normal',
-     lead:'夕食提供の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
-     blocks:[]},
+   { id:'meal-dinner-mihama', title:'夕食提供', dept:'朝食・夕食', hotel:'美浜', fmt:'Word', src:'現場資料（美浜）をもとに作成', prio:'normal',
+     lead:'美浜の夕食（家庭料理）の仕込みから片付けまでの流れです。駅前とは業務の性質（外部発注／自家調理）が異なるため内容は異なりますが、同じ時系列構成で整理しています。日曜日のみお弁当形式に切り替わります。',
+     blocks:[
+       {type:'h', ico:'checks', text:'仕込み（朝食終了後）'},
+       {type:'steps', items:[
+         {t:'予約席の確保', d:'朝食終了後、予約席プレートを置いて席を確保する。'},
+         {t:'案内掲示', d:'カフェ利用のお客様向けに、夕食の案内を入口へ掲示する（匂いや音がある旨を明記）。'},
+         {t:'メインの決定', d:'その日の材料・お客様の年代・夕食リピート客かどうかにあわせて、担当者がメインを決める。'},
+         {t:'副菜・汁物の準備', d:'副菜2品（煮物・サラダ）は、午後の出勤時に時間があれば作って冷蔵庫へ入れておく。お味噌汁を作る。ご飯を炊く（16:30〜17:00頃）。'},
+       ]},
+       {type:'h', ico:'checks', text:'提供'},
+       {type:'bullets', items:['お客様が来たら席へ案内する','夕食・お水等を席まで運ぶ','ご飯はセルフでとご案内する']},
+       {type:'h', ico:'checks', text:'片付け'},
+       {type:'bullets', items:['夕食終了後、片付けを行う']},
+       {type:'h', ico:'calendar', text:'日曜日のみお弁当運用'},
+       {type:'callout', kind:'info', title:'お弁当への切り替え', body:'日曜日のみお弁当形式に切り替わる。花ごぼうへ事前に注文しておき、お客様のお部屋で食べていただく。花ごぼうが休みの場合は、まんまやへ注文する。'},
+     ]},
    { id:'meal-breakfast-annex', title:'朝食提供', dept:'朝食・夕食', hotel:'アネックス', fmt:'Word', src:'社内確認事項', prio:'normal',
      lead:'アネックス宿泊のお客様には、基本的に朝食の提供はありません。ただし、場合によっては駅前へ移動して朝食を召し上がっていただくことが可能です。',
      blocks:[
@@ -2456,7 +2579,12 @@ const UI = {
     noResult:q=>'「'+q+'」に一致する<br>マニュアルはありません',
     facilityEmptyNav:'現在マニュアル整備中です',
     foot:src=>'これはプロトタイプ画面です。表示内容は元ファイル「'+src+'」を基にした概要で、本番では原本の全文を反映します。ご質問は各部門責任者または本部まで。',
-    prio:{high:'重要度：高', mid:'重要度：中', normal:'標準'}
+    prio:{high:'重要度：高', mid:'重要度：中', normal:'標準'},
+    homeFacilityTitle:'ご利用の施設を選択してください', homeFacilitySub:'施設ごとのマニュアルが表示されます。',
+    homeCategoryTitle:f=>f+'のカテゴリーを選択してください', homeCategorySub:'カテゴリーを選ぶと、該当するマニュアルの一覧が表示されます。',
+    homeManualSub:'マニュアルを選択してください。',
+    homeBackFacility:'施設選択に戻る', homeBackCategory:'カテゴリー選択に戻る',
+    homeCount:n=>n+' 件のマニュアル', homeCatCount:n=>n+' 件',
   },
   en: {
     brandTitle:'Operations Manual', searchPh:'Search manuals… (e.g. cancel, cleaning)',
@@ -2465,7 +2593,12 @@ const UI = {
     noResult:q=>'No manuals match “'+q+'”',
     facilityEmptyNav:'No manuals for this facility yet',
     foot:src=>'This is a prototype screen. The content is a summary based on the source file “'+src+'”; the production version will reflect the full original. For questions, contact your department lead or head office.',
-    prio:{high:'High priority', mid:'Medium', normal:'Standard'}
+    prio:{high:'High priority', mid:'Medium', normal:'Standard'},
+    homeFacilityTitle:'Please select your facility', homeFacilitySub:'Manuals for the selected facility will be shown.',
+    homeCategoryTitle:f=>'Select a category for '+f, homeCategorySub:'Choosing a category shows the list of manuals in it.',
+    homeManualSub:'Select a manual.',
+    homeBackFacility:'Back to facilities', homeBackCategory:'Back to categories',
+    homeCount:n=>n+' manual'+(n===1?'':'s'), homeCatCount:n=>n+' item'+(n===1?'':'s'),
   }
 };
 
@@ -2487,6 +2620,16 @@ const FACILITIES = [
   { id:'agency', ja:'運営代行（Green Hill Partners）', en:'Property Management Agency (Green Hill Partners)', shortJa:'運営代行', shortEn:'Agency' },
 ];
 let currentFacility = 'ekimae';
+
+/* ---- ホーム画面（施設選択→カテゴリー選択→マニュアル選択）の状態 ----
+   homeFacility / homeGroupId が null の間はウィザードの手前の段階にいることを表す。
+   マニュアルを直接開く（サイドバー・検索・チャットのリンク等）と currentId が入るため、
+   その場合はこれらの値が古くても参照されない（renderCurrentHomeStepはcurrentIdがnullの時のみ呼ばれる）。 */
+let homeFacility = null;
+let homeGroupId = null;
+function facilityManualCount(fid){
+  return DATA.reduce((n,g)=>n+g.items.filter(it=>facilitiesOf(it).includes(fid)).length, 0);
+}
 
 // 「hotel」表記→施設IDへの変換（既存データを変更せず、実行時に判定する）
 function hotelToFacilities(hotel){
@@ -2691,6 +2834,128 @@ function switchFacility(fid){
     buildNav(document.getElementById('search').value);
     // 施設タブの切り替えではサイドバーを閉じない（マニュアル一覧を見せ続ける）
   }
+}
+
+/* ============ ホーム画面（施設選択 → カテゴリー選択 → マニュアル選択） ============
+   リンクを開く→パスワード入力の直後に表示される、3ステップのトップ画面。
+   Step1: 施設を選ぶ → Step2: カテゴリーを選ぶ → Step3: マニュアルを選ぶ→通常のマニュアル表示（renderDoc）へ。
+   サイドバー（ハンバーガーメニュー）からのマニュアル直接選択は従来どおり動作し、この画面をスキップできる。 */
+function goHome(){
+  homeFacility = null;
+  homeGroupId = null;
+  currentId = null;
+  document.getElementById('app').classList.remove('nav-open');
+  renderHomeFacility();
+  buildNav(document.getElementById('search').value);
+}
+
+function renderCurrentHomeStep(){
+  if(homeGroupId) renderHomeManualList();
+  else if(homeFacility) renderHomeCategory();
+  else renderHomeFacility();
+}
+
+function renderHomeFacility(){
+  const t = u();
+  let h = '<div class="home">';
+  h += '<div class="home-step">Step 1 / 3</div>';
+  h += '<h1>'+escapeHtml(t.homeFacilityTitle)+'</h1>';
+  h += '<p class="home-sub">'+escapeHtml(t.homeFacilitySub)+'</p>';
+  h += '<div class="home-grid">';
+  FACILITIES.forEach(f => {
+    h += '<button class="home-card" data-fid="'+f.id+'">'+
+      '<span class="home-card-ico">'+IC.building+'</span>'+
+      '<span class="home-card-title">'+escapeHtml(facilityLabel(f.id,false))+'</span>'+
+      '<span class="home-card-count">'+t.homeCount(facilityManualCount(f.id))+'</span>'+
+      '</button>';
+  });
+  h += '</div></div>';
+  document.getElementById('content').innerHTML = h;
+  document.getElementById('content').scrollTop = 0;
+  const tb = document.querySelector('.tb-title'); if(tb) tb.textContent = t.brandTitle;
+  document.querySelectorAll('.home-card[data-fid]').forEach(el => {
+    el.onclick = () => selectHomeFacility(el.getAttribute('data-fid'));
+  });
+}
+
+function selectHomeFacility(fid){
+  currentFacility = fid;
+  homeFacility = fid;
+  renderFacilityTabs();
+  renderHomeCategory();
+  buildNav(document.getElementById('search').value);
+}
+
+function renderHomeCategory(){
+  const t = u();
+  const cats = DATA
+    .map(g => ({ group: g, items: g.items.filter(it => facilitiesOf(it).includes(currentFacility)) }))
+    .filter(x => x.items.length > 0);
+  let h = '<div class="home">';
+  h += '<button class="home-back" id="homeBackToFacility">'+IC.chevron+' '+escapeHtml(t.homeBackFacility)+'</button>';
+  h += '<div class="home-step">Step 2 / 3</div>';
+  h += '<h1>'+escapeHtml(t.homeCategoryTitle(facilityLabel(currentFacility,false)))+'</h1>';
+  h += '<p class="home-sub">'+escapeHtml(t.homeCategorySub)+'</p>';
+  if(cats.length === 0){
+    h += '<div class="facility-empty"><div class="fe-ico">'+IC.info+'</div><div class="fe-t">'+escapeHtml(t.facilityEmptyNav)+'</div></div>';
+  } else {
+    h += '<div class="home-grid">';
+    cats.forEach(c => {
+      h += '<button class="home-card" data-gid="'+c.group.id+'">'+
+        '<span class="home-card-ico">'+(IC[c.group.icon]||IC.list)+'</span>'+
+        '<span class="home-card-title">'+escapeHtml(catTitle(c.group))+'</span>'+
+        '<span class="home-card-count">'+t.homeCatCount(c.items.length)+'</span>'+
+        '</button>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  document.getElementById('content').innerHTML = h;
+  document.getElementById('content').scrollTop = 0;
+  const tb = document.querySelector('.tb-title'); if(tb) tb.textContent = t.brandTitle;
+  const backBtn = document.getElementById('homeBackToFacility');
+  if(backBtn) backBtn.onclick = goHome;
+  document.querySelectorAll('.home-card[data-gid]').forEach(el => {
+    el.onclick = () => selectHomeCategory(el.getAttribute('data-gid'));
+  });
+}
+
+function selectHomeCategory(gid){
+  homeGroupId = gid;
+  DATA.forEach(g => g.__open = (g.id === gid));
+  renderHomeManualList();
+  buildNav(document.getElementById('search').value);
+}
+
+function renderHomeManualList(){
+  const t = u();
+  const group = DATA.find(g => g.id === homeGroupId);
+  if(!group){ renderHomeCategory(); return; }
+  const items = group.items.filter(it => facilitiesOf(it).includes(currentFacility));
+  let h = '<div class="home">';
+  h += '<button class="home-back" id="homeBackToCategory">'+IC.chevron+' '+escapeHtml(t.homeBackCategory)+'</button>';
+  h += '<div class="home-step">Step 3 / 3</div>';
+  h += '<h1>'+escapeHtml(catTitle(group))+'</h1>';
+  h += '<p class="home-sub">'+escapeHtml(t.homeManualSub)+'</p>';
+  h += '<div class="home-list">';
+  items.forEach(it => {
+    h += '<button class="home-list-item" data-id="'+it.id+'">'+
+      '<span class="hli-title">'+escapeHtml(itTitle(it))+'</span>'+
+      (it.hotel ? '<span class="hli-hotel">'+escapeHtml(hotelLabel(it.hotel))+'</span>' : '')+
+      '</button>';
+  });
+  h += '</div></div>';
+  document.getElementById('content').innerHTML = h;
+  document.getElementById('content').scrollTop = 0;
+  const backBtn = document.getElementById('homeBackToCategory');
+  if(backBtn) backBtn.onclick = renderHomeCategory;
+  document.querySelectorAll('.home-list-item[data-id]').forEach(el => {
+    el.onclick = () => {
+      homeFacility = null;
+      homeGroupId = null;
+      selectItem(el.getAttribute('data-id'));
+    };
+  });
 }
 
 function hl(text, q){
@@ -3026,8 +3291,11 @@ document.addEventListener('keydown', (e) => { if(e.key === 'Escape') document.ge
 document.getElementById('langToggle').onclick = () => {
   LANG = LANG==='ja' ? 'en' : 'ja';
   applyUI();
-  selectItem(currentId);
+  if(currentId){ selectItem(currentId); }
+  else { renderCurrentHomeStep(); buildNav(document.getElementById('search').value); }
 };
+
+document.getElementById('homeBtn').onclick = () => goHome();
 
 const themeIcon = document.getElementById('themeIcon');
 document.getElementById('themeToggle').onclick = () => {
@@ -3043,7 +3311,7 @@ document.getElementById('themeToggle').onclick = () => {
 DATA.forEach(g => g.__open = true);
 applyUI();
 buildNav('');
-selectItem('phone-handling');
+goHome();
 
 // ブラウザの戻る操作（bfcache復元）でサイドバーが開いた状態のまま復元されるのを防ぐ
 window.addEventListener('pageshow', () => document.getElementById('app').classList.remove('nav-open'));
