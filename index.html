@@ -299,50 +299,6 @@
   .plain-list li::before { content: ''; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px;
     border-radius: 50%; background: var(--brass); }
 
-  /* ---- AIチャット ---- */
-  .chat-fab { position: fixed; right: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%;
-    background: var(--green); color: #FBEAEA; border: none; cursor: pointer; z-index: 60;
-    display: grid; place-items: center; box-shadow: var(--shadow); transition: background .15s, transform .15s; }
-  .chat-fab:hover { background: var(--green-soft); transform: translateY(-2px); }
-  .chat-fab svg { width: 24px; height: 24px; }
-
-  .chat-panel { position: fixed; right: 24px; bottom: 92px; width: 360px; max-width: calc(100vw - 32px);
-    height: 480px; max-height: calc(100vh - 130px); background: var(--surface); border: 1px solid var(--line);
-    border-radius: 16px; box-shadow: var(--shadow); z-index: 60; display: flex; flex-direction: column;
-    opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .18s, transform .18s; }
-  .chat-panel.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
-  .chat-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px;
-    border-bottom: 1px solid var(--line); font-family: var(--serif); font-weight: 600; font-size: 14.5px; }
-  .chat-header button { width: 28px; height: 28px; border: none; background: none; color: var(--ink-faint);
-    cursor: pointer; border-radius: 7px; display: grid; place-items: center; }
-  .chat-header button:hover { background: var(--line-soft); color: var(--ink); }
-  .chat-header button svg { width: 16px; height: 16px; }
-  .chat-disclaimer { font-size: 10.5px; line-height: 1.5; color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface));
-    border-bottom: 1px solid var(--line); padding: 8px 14px; }
-  .chat-messages { flex: 1; overflow-y: auto; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 10px; }
-  .chat-bubble { max-width: 92%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.6; }
-  .chat-bubble.user { align-self: flex-end; background: var(--green); color: #FBEAEA; border-bottom-right-radius: 3px; }
-  .chat-bubble.assistant, .chat-bubble.assistant-loading { align-self: flex-start; background: var(--line-soft);
-    color: var(--ink); border-bottom-left-radius: 3px; }
-  .chat-bubble.assistant-loading { color: var(--ink-faint); font-style: italic; }
-  .chat-noanswer { color: var(--warn); font-weight: 600; }
-  .chat-sources { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
-  .chat-source { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
-  .chat-source .cs-title { font-weight: 600; font-size: 12.5px; }
-  .chat-source .cs-meta { font-size: 11px; color: var(--brass); margin-top: 1px; }
-  .chat-source .cs-excerpt { font-size: 11.5px; color: var(--ink-soft); margin-top: 4px; font-style: italic; }
-  .chat-input-wrap { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
-  .chat-input-wrap input { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 13.5px; outline: none; }
-  .chat-input-wrap input:focus { border-color: var(--brass); }
-  .chat-input-wrap button { width: 38px; height: 38px; border-radius: 10px; border: none; background: var(--green);
-    color: #fff; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
-  .chat-input-wrap button:hover { background: var(--green-soft); }
-  .chat-input-wrap button svg { width: 16px; height: 16px; }
-  @media (max-width: 480px) {
-    .chat-panel { right: 12px; left: 12px; width: auto; bottom: 84px; }
-    .chat-fab { right: 16px; bottom: 16px; }
-  }
 
   .phrases { display: grid; gap: 10px; margin-bottom: 16px; }
   .phrase { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
@@ -480,15 +436,6 @@
     .gate-card button { padding: 15px 16px; font-size: 16.5px; min-height: 50px; border-radius: 12px; }
     .gate-err { font-size: 13.5px; }
 
-    /* ---- AIチャット：ボタン・入力欄も大きく ---- */
-    .chat-fab { width: 60px; height: 60px; }
-    .chat-fab svg { width: 26px; height: 26px; }
-    .chat-panel { right: 10px; left: 10px; width: auto; bottom: 88px; max-height: 72vh; }
-    .chat-header { padding: 16px 16px; font-size: 15.5px; }
-    .chat-bubble { font-size: 15.5px; max-width: 96%; }
-    .chat-input-wrap input { min-height: 46px; font-size: 16px; }
-    .chat-input-wrap button { width: 44px; height: 44px; }
-
     /* ---- 横スクロール防止 ---- */
     body, .app, .main, .content, .doc { max-width: 100vw; overflow-x: hidden; }
     img, svg { max-width: 100%; }
@@ -566,29 +513,6 @@
       <span class="tb-title">業務マニュアル</span>
     </div>
     <div class="content" id="content"></div>
-  </div>
-
-  <button class="chat-fab" id="chatFab" aria-label="AIチャット">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  </button>
-
-  <div class="chat-panel" id="chatPanel">
-    <div class="chat-header">
-      <span id="chatHeaderTitle">マニュアルAIチャット</span>
-      <button id="chatClose" aria-label="close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-    <div class="chat-disclaimer" id="chatDisclaimer">⚠ Claude.aiのプレビュー画面で開いている場合のみ、実際にAIが回答を生成します。このHTMLを単体で配信・保存した環境では動作しません。</div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="chat-bubble assistant" id="chatIntro">正式マニュアルの内容だけを根拠に回答します。例：「アネックスで現金払いできますか？」</div>
-    </div>
-    <div class="chat-input-wrap">
-      <input id="chatInput" type="text" autocomplete="off" placeholder="質問を入力…" />
-      <button id="chatSend" aria-label="send">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-      </button>
-    </div>
   </div>
 </div>
 
@@ -2660,79 +2584,6 @@ function firstItemForFacility(fid){
   return null;
 }
 
-/* ---- AIチャット用：簡易検索インデックス ----
-   今は文字列一致（bigramスコアリング）による簡易検索ですが、
-   searchManuals(query, topN) の入出力形式さえ変えなければ、
-   将来ここを埋め込みベクトル検索などに差し替えても呼び出し側（チャット機能）は変更不要です。 */
-function flattenBlocksToText(blocks){
-  const out = [];
-  (blocks||[]).forEach(bl => {
-    if(bl.type==='h' || bl.type==='p') out.push(bl.text||'');
-    else if(bl.type==='quote') out.push((bl.text||'').replace(/<[^>]+>/g,' '));
-    else if(bl.type==='steps') (bl.items||[]).forEach(s => out.push((s.t||'')+' '+(s.d||'')));
-    else if(bl.type==='bullets' || bl.type==='checklist') out.push((bl.items||[]).join(' '));
-    else if(bl.type==='callout') out.push((bl.title||'')+' '+(bl.body||''));
-    else if(bl.type==='phrase') (bl.items||[]).forEach(p => out.push((p.ja||'')+' '+(p.en||'')+' '+(p.kana||'')));
-    else if(bl.type==='contacts') (bl.items||[]).forEach(c => out.push((c.label||'')+' '+(c.num||'')));
-  });
-  return out.join(' ');
-}
-let SEARCH_INDEX = null;
-function buildSearchIndex(){
-  const idx = [];
-  DATA.forEach(group => {
-    group.items.forEach(it => {
-      if(it.overview || it.todoList) return; // 統合ビュー・TODOリスト自体は検索対象外
-      idx.push({
-        item: it, group,
-        text: [it.title, it.lead, it.dept, it.hotel, flattenBlocksToText(it.blocks)].join(' '),
-      });
-    });
-  });
-  return idx;
-}
-function bigrams(s){
-  const str = s.replace(/\s+/g,'');
-  const out = [];
-  for(let i=0;i<str.length-1;i++) out.push(str.substr(i,2));
-  return out;
-}
-function scoreText(query, text){
-  const grams = bigrams(query);
-  if(grams.length===0) return text.includes(query) ? 1 : 0;
-  let hits = 0;
-  grams.forEach(g => { let i=-1; while((i = text.indexOf(g, i+1)) !== -1){ hits++; i++; } });
-  return hits / grams.length;
-}
-function makeExcerpt(text, query){
-  const key = query.slice(0, Math.min(4, query.length));
-  const i = text.indexOf(key);
-  const start = Math.max(0, (i<0?0:i) - 18);
-  return text.slice(start, start+80).trim() + '…';
-}
-function searchManuals(query, topN){
-  topN = topN || 5;
-  if(!SEARCH_INDEX) SEARCH_INDEX = buildSearchIndex();
-  const q = query.trim();
-  if(!q) return [];
-  return SEARCH_INDEX.map(entry => {
-    let score = scoreText(q, entry.text);
-    if(entry.item.title.indexOf(q) !== -1) score += 3;
-    if(facilitiesOf(entry.item).includes(currentFacility)) score += 0.5;
-    return { entry, score };
-  }).filter(x => x.score > 0)
-    .sort((a,b) => b.score - a.score)
-    .slice(0, topN)
-    .map(x => ({
-      id: x.entry.item.id,
-      title: itTitle(x.entry.item),
-      category: catTitle(x.entry.group),
-      hotel: hotelLabel(x.entry.item.hotel),
-      raw: x.entry.text,
-      excerpt: makeExcerpt(x.entry.text, q),
-    }));
-}
-
 function u(){ return UI[LANG]; }
 function catTitle(g){ return LANG==='en' ? (CAT_EN[g.id]||g.title) : g.title; }
 function docOf(it){ return (LANG==='en' && DOC_EN[it.id]) ? DOC_EN[it.id] : it; }
@@ -3171,15 +3022,6 @@ function applyUI(){
   document.getElementById('brandTitle').textContent = t.brandTitle;
   document.getElementById('langLabel').textContent = t.toLang;
   document.getElementById('themeLabel').textContent = currentTheme()==='dark' ? t.light : t.dark;
-  document.getElementById('chatHeaderTitle').textContent = LANG==='en' ? 'Manual AI Chat' : 'マニュアルAIチャット';
-  document.getElementById('chatInput').placeholder = LANG==='en' ? 'Type a question…' : '質問を入力…';
-  document.getElementById('chatDisclaimer').textContent = LANG==='en'
-    ? '⚠ Real AI answers only work while viewed inside the Claude.ai preview. This will not work if the HTML is hosted or opened elsewhere.'
-    : '⚠ Claude.aiのプレビュー画面で開いている場合のみ、実際にAIが回答を生成します。このHTMLを単体で配信・保存した環境では動作しません。';
-  const intro = document.getElementById('chatIntro');
-  if(intro) intro.textContent = LANG==='en'
-    ? 'I answer only using the official manuals. e.g. "Can guests pay cash at the Annex?"'
-    : '正式マニュアルの内容だけを根拠に回答します。例：「アネックスで現金払いできますか？」';
   renderFacilityTabs();
 }
 
@@ -3189,99 +3031,6 @@ const clearBtn = document.getElementById('clear');
 searchEl.addEventListener('input', () => { clearBtn.style.display = searchEl.value ? 'flex' : 'none'; buildNav(searchEl.value); });
 clearBtn.addEventListener('click', () => { searchEl.value=''; clearBtn.style.display='none'; buildNav(''); searchEl.focus(); });
 
-/* ---- AIチャット：検索した該当箇所のみをAIに渡し、根拠つきで回答させる ---- */
-function appendChatBubble(cls, text){
-  const wrap = document.getElementById('chatMessages');
-  const el = document.createElement('div');
-  el.className = 'chat-bubble ' + cls;
-  el.textContent = text;
-  wrap.appendChild(el);
-  wrap.scrollTop = wrap.scrollHeight;
-  return el;
-}
-function appendAssistantAnswer(parsed){
-  const wrap = document.getElementById('chatMessages');
-  const el = document.createElement('div');
-  el.className = 'chat-bubble assistant';
-  if(!parsed || !parsed.found || !parsed.answer){
-    el.innerHTML = '<div class="chat-noanswer">'+(LANG==='en' ? 'Not found in the manuals.' : 'マニュアルに記載がありません。')+'</div>';
-  } else {
-    let html = '<div>'+escapeHtml(parsed.answer)+'</div>';
-    if(parsed.sources && parsed.sources.length){
-      html += '<div class="chat-sources">';
-      parsed.sources.forEach(s => {
-        html += '<div class="chat-source">'+
-          '<div class="cs-title">'+escapeHtml(s.title||'')+'</div>'+
-          '<div class="cs-meta">'+escapeHtml(s.facility||'')+' ・ '+escapeHtml(s.category||'')+'</div>'+
-          (s.excerpt ? '<div class="cs-excerpt">"'+escapeHtml(s.excerpt)+'"</div>' : '')+
-        '</div>';
-      });
-      html += '</div>';
-    }
-    el.innerHTML = html;
-  }
-  wrap.appendChild(el);
-  wrap.scrollTop = wrap.scrollHeight;
-}
-async function sendChatMessage(){
-  const input = document.getElementById('chatInput');
-  const q = input.value.trim();
-  if(!q) return;
-  input.value = '';
-  appendChatBubble('user', q);
-  const loading = appendChatBubble('assistant-loading', LANG==='en' ? 'Searching the manuals…' : 'マニュアルを検索しています…');
-
-  const results = searchManuals(q, 5);
-  if(results.length === 0){
-    loading.remove();
-    appendAssistantAnswer({ found:false });
-    return;
-  }
-
-  const context = results.map((r,i) =>
-    '['+(i+1)+'] タイトル: '+r.title+' / 施設: '+r.hotel+' / カテゴリー: '+r.category+'\n本文抜粋: '+r.raw.slice(0,700)
-  ).join('\n\n');
-
-  const prompt = 'あなたはグリーンヒル株式会社の社内マニュアル検索アシスタントです。\n'+
-    '以下の「参照可能なマニュアル抜粋」に書かれている内容だけを根拠にして、質問に日本語で回答してください。\n'+
-    '抜粋に書かれていないことを、一般知識や推測で補って回答することは絶対にしないでください。\n'+
-    '関連する記載が抜粋の中に見当たらない場合は、found を false にしてください。\n\n'+
-    '【参照可能なマニュアル抜粋】\n'+context+'\n\n'+
-    '【質問】\n'+q+'\n\n'+
-    '出力は必ず次のJSON形式のみとし、前後に説明文やコードブロック記号（```）を付けないでください。\n'+
-    '{"found": true または false, "answer": "回答本文。見つからない場合は空文字。", '+
-    '"sources": [{"title":"参照したマニュアル名","facility":"施設名","category":"カテゴリー名","excerpt":"該当箇所の抜粋（40文字程度）"}]}';
-
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 1000,
-        messages: [{ role:"user", content: prompt }],
-      }),
-    });
-    const data = await res.json();
-    const raw = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');
-    const clean = raw.replace(/```json|```/g,'').trim();
-    let parsed = null;
-    try { parsed = JSON.parse(clean); } catch(e){ parsed = null; }
-    loading.remove();
-    if(!parsed){
-      appendChatBubble('assistant', LANG==='en' ? 'Sorry, I could not read the answer. Please try again.' : '回答の解析に失敗しました。もう一度お試しください。');
-      return;
-    }
-    appendAssistantAnswer(parsed);
-  } catch(err){
-    loading.remove();
-    appendChatBubble('assistant', LANG==='en' ? 'Could not reach the AI service. Please try again.' : 'AIサービスに接続できませんでした。もう一度お試しください。');
-  }
-}
-document.getElementById('chatFab').onclick = () => document.getElementById('chatPanel').classList.toggle('open');
-document.getElementById('chatClose').onclick = () => document.getElementById('chatPanel').classList.remove('open');
-document.getElementById('chatSend').onclick = sendChatMessage;
-document.getElementById('chatInput').addEventListener('keydown', (e) => { if(e.key === 'Enter') sendChatMessage(); });
 
 document.getElementById('menuBtn').onclick = () => document.getElementById('app').classList.add('nav-open');
 document.getElementById('scrim').onclick = () => document.getElementById('app').classList.remove('nav-open');
