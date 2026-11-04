@@ -1930,6 +1930,79 @@ const DATA = [
  ]},
 
  { id:'hr', title:'人事', icon:'user', items:[
+   {
+  "id": "paid-leave-application",
+  "title": "有給休暇の申請方法",
+  "dept": "人事",
+  "hotel": "全店",
+  "facilitiesOverride": [
+    "mihama",
+    "ekimae",
+    "annex",
+    "gardens"
+  ],
+  "fmt": "Google Form",
+  "src": "有給休暇申請フォーム",
+  "srcUrl": "https://docs.google.com/forms/d/e/1FAIpQLScyqpJ3otCIiUSNDLpWCXnlPS3j5Q6Iq5w67_lOpmhhJC2brg/viewform",
+  "prio": "normal",
+  "lead": "有給休暇は、取得希望日の事前調整と承認を受けた後、申請フォームに入力・送信します。フォームは承認済みの有給休暇を記録するために使用します。",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "手続きの流れ"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "取得希望日を伝え、調整・承認を受ける",
+          "d": "事前に各方面へ取得希望日を伝え、調整後に承認を受けてください。"
+        },
+        {
+          "t": "承認後にフォームへ入力・送信する",
+          "d": "上部の「有給休暇申請フォーム」を開き、承認された内容を入力・送信してください。スマートフォンからも入力できます。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "crit",
+      "title": "必ず承認を受けてから入力",
+      "body": "フォームは承認済みの有給休暇を記録するためのものです。フォームへの入力・送信だけで承認を受けたことにはなりません。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "フォームの入力項目"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "氏名（フルネーム）",
+        "承認された有給取得日",
+        "取得単位：1日／半日（午前）／半日（午後）",
+        "申請理由（任意）",
+        "備考（任意）"
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "info",
+      "title": "取得日が複数ある場合",
+      "body": "日付ごとに入力してください。"
+    },
+    {
+      "type": "h",
+      "ico": "user",
+      "text": "承認後の変更・取消、残日数の確認"
+    },
+    {
+      "type": "p",
+      "text": "承認後の日程変更・取消や、有給休暇の残日数の確認は、担当者まで連絡してください。"
+    }
+  ]
+},
    { id:'bonus-aug', title:'賞与の決まり方（8月末）', dept:'人事', hotel:'全店', fmt:'Word', src:'8月末　賞与の決まり方について.docx', prio:'normal',
      lead:'8月末賞与の算定ルールです。一年間の売上成績を基に、施設評価80％・個人評価20％で決定します。',
      blocks:[
@@ -2262,6 +2335,66 @@ function enStub(desc, notes){
   return b;
 }
 const DOC_EN = {
+  "paid-leave-application": {
+  "title": "How to Apply for Paid Leave",
+  "lead": "Arrange your requested leave dates and obtain approval before submitting the form. The form records paid leave that has already been approved.",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "Procedure"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Arrange dates and obtain approval",
+          "d": "Inform the relevant parties of your preferred dates in advance, coordinate the dates, and obtain approval."
+        },
+        {
+          "t": "Complete and submit the form after approval",
+          "d": "Open the paid leave application form linked above and enter the approved details. You can also use a smartphone."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "crit",
+      "title": "Approval is required before submission",
+      "body": "The form records approved paid leave. Submitting it does not itself grant approval."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "Form fields"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Full name",
+        "Approved paid leave date",
+        "Leave unit: full day / half day (morning) / half day (afternoon)",
+        "Reason (optional)",
+        "Notes (optional)"
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "info",
+      "title": "Multiple leave dates",
+      "body": "Submit a separate entry for each date."
+    },
+    {
+      "type": "h",
+      "ico": "user",
+      "text": "Changes, cancellations and remaining leave"
+    },
+    {
+      "type": "p",
+      "text": "Contact the person in charge to change or cancel approved dates, or to check your remaining paid leave balance."
+    }
+  ]
+},
   'tel-checkin': { title:'Phone & Check-in Handling',
     lead:'Standard front-desk scripts from taking a reservation call through same-day check-in. Mihama follows the same content as Ekimae. Always offer a sister property when full, and give advance notice of the cancellation policy.',
     blocks:[
