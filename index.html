@@ -181,7 +181,12 @@
   .crumb { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-faint);
     margin-bottom: 16px; letter-spacing: .03em; }
   .crumb svg { width: 13px; height: 13px; }
-  .crumb .c-cat { color: var(--brass); font-weight: 600; }
+  .crumb { flex-wrap: wrap; }
+  .crumb button { font: inherit; color: var(--ink); background: transparent; border: 0;
+    padding: 6px 2px; min-height: 32px; text-decoration: underline; cursor: pointer; }
+  .crumb button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .crumb [aria-current="page"] { color: var(--ink); overflow-wrap: anywhere; }
+  .crumb-bottom { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 12px; }
 
   .doc h1 { font-family: var(--serif); font-weight: 600; font-size: 29px; line-height: 1.35;
     margin: 0 0 15px; letter-spacing: .01em; text-wrap: balance; }
@@ -3216,6 +3221,39 @@ function switchFacility(fid){
    リンクを開く→パスワード入力の直後に表示される、3ステップのトップ画面。
    Step1: 施設を選ぶ → Step2: カテゴリーを選ぶ → Step3: マニュアルを選ぶ→通常のマニュアル表示（renderDoc）へ。
    サイドバー（ハンバーガーメニュー）からのマニュアル直接選択は従来どおり動作し、この画面をスキップできる。 */
+function breadcrumbs(facility, group, item, bottom = false){
+  const en = LANG === 'en';
+  const button = (action, label) => '<button type="button" data-crumb="'+action+'"'+
+    (facility ? ' data-facility="'+escapeHtml(facility)+'"' : '')+
+    (group ? ' data-group="'+escapeHtml(group.id)+'"' : '')+'>'+escapeHtml(label)+'</button>';
+  const root = en ? 'Facilities' : '施設選択';
+  let parts = [facility ? button('home', root) : '<span aria-current="page">'+root+'</span>'];
+  if(facility){
+    const label = facilityLabel(facility, false);
+    parts.push(group ? button('facility', label) : '<span aria-current="page">'+escapeHtml(label)+'</span>');
+  }
+  if(group) parts.push(item ? button('category', catTitle(group)) : '<span aria-current="page">'+escapeHtml(catTitle(group))+'</span>');
+  if(item) parts.push('<span aria-current="page">'+escapeHtml(itTitle(item))+'</span>');
+  return '<nav class="crumb'+(bottom ? ' crumb-bottom' : '')+'" aria-label="'+
+    (en ? (bottom ? 'Bottom breadcrumb' : 'Breadcrumb') : (bottom ? '下部のパンくずリスト' : 'パンくずリスト'))+'">'+
+    parts.join('<span aria-hidden="true">'+IC.chevron+'</span>')+'</nav>';
+}
+
+function manualBreadcrumbs(group, item, bottom){
+  const facilities = facilitiesOf(item);
+  const facility = facilities.includes(currentFacility) ? currentFacility : facilities[0];
+  return breadcrumbs(facility || currentFacility, group, item, bottom);
+}
+
+document.getElementById('content').addEventListener('click', event => {
+  const button = event.target.closest('button[data-crumb]');
+  if(!button) return;
+  if(button.dataset.crumb === 'home'){ goHome(); return; }
+  selectHomeFacility(button.dataset.facility);
+  if(button.dataset.crumb === 'category') selectHomeCategory(button.dataset.group);
+  document.getElementById('app').classList.remove('nav-open');
+});
+
 function goHome(){
   homeFacility = null;
   homeGroupId = null;
@@ -3233,7 +3271,7 @@ function renderCurrentHomeStep(){
 
 function renderHomeFacility(){
   const t = u();
-  let h = '<div class="home">';
+  let h = '<div class="home">' + breadcrumbs(null);
   h += '<div class="home-step">Step 1 / 3</div>';
   h += '<h1>'+escapeHtml(t.homeFacilityTitle)+'</h1>';
   h += '<p class="home-sub">'+escapeHtml(t.homeFacilitySub)+'</p>';
@@ -3245,7 +3283,7 @@ function renderHomeFacility(){
       '<span class="home-card-count">'+t.homeCount(facilityManualCount(f.id))+'</span>'+
       '</button>';
   });
-  h += '</div></div>';
+  h += '</div>' + breadcrumbs(null, null, null, true) + '</div>';
   document.getElementById('content').innerHTML = h;
   document.getElementById('content').scrollTop = 0;
   const tb = document.querySelector('.tb-title'); if(tb) tb.textContent = t.brandTitle;
@@ -3255,6 +3293,8 @@ function renderHomeFacility(){
 }
 
 function selectHomeFacility(fid){
+  currentId = null;
+  homeGroupId = null;
   currentFacility = fid;
   homeFacility = fid;
   renderFacilityTabs();
@@ -3267,7 +3307,7 @@ function renderHomeCategory(){
   const cats = DATA
     .map(g => ({ group: g, items: g.items.filter(it => facilitiesOf(it).includes(currentFacility)) }))
     .filter(x => x.items.length > 0);
-  let h = '<div class="home">';
+  let h = '<div class="home">' + breadcrumbs(currentFacility);
   h += '<button class="home-back" id="homeBackToFacility">'+IC.chevron+' '+escapeHtml(t.homeBackFacility)+'</button>';
   h += '<div class="home-step">Step 2 / 3</div>';
   h += '<h1>'+escapeHtml(t.homeCategoryTitle(facilityLabel(currentFacility,false)))+'</h1>';
@@ -3285,7 +3325,7 @@ function renderHomeCategory(){
     });
     h += '</div>';
   }
-  h += '</div>';
+  h += breadcrumbs(currentFacility, null, null, true) + '</div>';
   document.getElementById('content').innerHTML = h;
   document.getElementById('content').scrollTop = 0;
   const tb = document.querySelector('.tb-title'); if(tb) tb.textContent = t.brandTitle;
@@ -3308,7 +3348,7 @@ function renderHomeManualList(){
   const group = DATA.find(g => g.id === homeGroupId);
   if(!group){ renderHomeCategory(); return; }
   const items = group.items.filter(it => facilitiesOf(it).includes(currentFacility));
-  let h = '<div class="home">';
+  let h = '<div class="home">' + breadcrumbs(currentFacility, group);
   h += '<button class="home-back" id="homeBackToCategory">'+IC.chevron+' '+escapeHtml(t.homeBackCategory)+'</button>';
   h += '<div class="home-step">Step 3 / 3</div>';
   h += '<h1>'+escapeHtml(catTitle(group))+'</h1>';
@@ -3320,11 +3360,11 @@ function renderHomeManualList(){
       (it.hotel ? '<span class="hli-hotel">'+escapeHtml(hotelLabel(it.hotel))+'</span>' : '')+
       '</button>';
   });
-  h += '</div></div>';
+  h += '</div>' + breadcrumbs(currentFacility, group, null, true) + '</div>';
   document.getElementById('content').innerHTML = h;
   document.getElementById('content').scrollTop = 0;
   const backBtn = document.getElementById('homeBackToCategory');
-  if(backBtn) backBtn.onclick = renderHomeCategory;
+  if(backBtn) backBtn.onclick = () => selectHomeFacility(currentFacility);
   document.querySelectorAll('.home-list-item[data-id]').forEach(el => {
     el.onclick = () => {
       homeFacility = null;
@@ -3361,7 +3401,7 @@ function renderDoc(group, it){
   const d = docOf(it);
   const t = u();
   let h = '<article class="doc">';
-  h += '<div class="crumb"><span class="c-cat">'+escapeHtml(catTitle(group))+'</span>'+IC.chevron+'<span>'+escapeHtml(d.title)+'</span></div>';
+  h += manualBreadcrumbs(group, it);
   h += '<h1>'+escapeHtml(d.title)+'</h1>';
   h += '<div class="meta">'+
     '<span class="tag dept">'+escapeHtml(catTitle(group))+'</span>'+
@@ -3413,7 +3453,7 @@ function renderDoc(group, it){
   });
 
   h += '<div class="foot-note">'+IC.info+'<span>'+escapeHtml(t.foot(it.src))+'</span></div>';
-  h += '</article>';
+  h += manualBreadcrumbs(group, it, true) + '</article>';
   h = applyFacilityTokens(h);
   document.getElementById('content').innerHTML = h;
   const tb = document.querySelector('.tb-title'); if(tb) tb.textContent = d.title;
@@ -3445,7 +3485,7 @@ const SECTION_META = {
 function renderMergedDoc(group, it){
   const t = u();
   let h = '<article class="doc">';
-  h += '<div class="crumb"><span class="c-cat">'+escapeHtml(catTitle(group))+'</span>'+IC.chevron+'<span>'+escapeHtml(itTitle(it))+'</span></div>';
+  h += manualBreadcrumbs(group, it);
   h += '<h1>'+escapeHtml(itTitle(it))+'</h1>';
   h += '<div class="meta"><span class="tag dept">'+escapeHtml(catTitle(group))+'</span>'+
     '<span class="tag fmt">'+IC.list+(LANG==='en'?'Overview':'統合ビュー')+'</span></div>';
@@ -3495,7 +3535,7 @@ function renderMergedDoc(group, it){
   h += '<div class="foot-note">'+IC.info+'<span>'+(LANG==='en'
     ? 'This overview only links to existing manuals — it does not duplicate or alter their content.'
     : 'このページは既存マニュアルへのリンク集です。内容の複製・変更は行っていません。')+'</span></div>';
-  h += '</article>';
+  h += manualBreadcrumbs(group, it, true) + '</article>';
   document.getElementById('content').innerHTML = h;
   document.querySelectorAll('.link-card').forEach(card => {
     card.onclick = () => selectItem(card.getAttribute('data-id'));
@@ -3506,7 +3546,7 @@ function renderMergedDoc(group, it){
 const PRIO_LABEL = { high:{ja:'高',en:'High'}, mid:{ja:'中',en:'Medium'}, normal:{ja:'低',en:'Low'} };
 function renderTodoList(group, it){
   let h = '<article class="doc">';
-  h += '<div class="crumb"><span class="c-cat">'+escapeHtml(catTitle(group))+'</span>'+IC.chevron+'<span>'+escapeHtml(itTitle(it))+'</span></div>';
+  h += manualBreadcrumbs(group, it);
   h += '<h1>'+escapeHtml(itTitle(it))+'</h1>';
   h += '<div class="meta"><span class="tag dept">'+escapeHtml(catTitle(group))+'</span>'+
     '<span class="tag fmt">'+IC.checks+(LANG==='en'?'To-do list':'後からやることリスト')+'</span></div>';
@@ -3535,7 +3575,7 @@ function renderTodoList(group, it){
   h += '<div class="foot-note">'+IC.info+'<span>'+(LANG==='en'
     ? 'This list tracks manuals that still need to be written — it does not affect any existing manual.'
     : 'このリストは「これから作成が必要なマニュアル」を管理するためのもので、既存マニュアルの内容には影響しません。')+'</span></div>';
-  h += '</article>';
+  h += manualBreadcrumbs(group, it, true) + '</article>';
   document.getElementById('content').innerHTML = h;
   const tb = document.querySelector('.tb-title'); if(tb) tb.textContent = itTitle(it);
 }
