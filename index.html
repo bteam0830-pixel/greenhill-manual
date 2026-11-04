@@ -969,6 +969,91 @@ const DATA = [
  ]},
 
  { id:'front-ops', title:'フロント運営', icon:'briefcase', items:[
+{
+  "id": "annex-ivry-forwarding",
+  "title": "アネックス転送電話の操作・対応マニュアル",
+  "dept": "フロント運営",
+  "hotel": "アネックス",
+  "facilitiesOverride": [
+    "annex",
+    "mihama",
+    "ekimae"
+  ],
+  "fmt": "連絡事項",
+  "src": "Chatworkでの業務連絡",
+  "prio": "normal",
+  "lead": "IVRyの電話履歴の確認方法と、美浜・駅前の対応分担です。",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "携帯電話に表示される着信番号"
+    },
+    {
+      "type": "p",
+      "text": "携帯電話の着信履歴に表示されるのはIVRyの番号です。お客様本人の番号ではありません。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "電話履歴の確認方法"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "IVRyの管理画面を開く",
+          "d": "画面左側の「電話履歴」をクリックします。"
+        },
+        {
+          "t": "該当する着信を確認する",
+          "d": "電話履歴一覧から対象の着信を探します。"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "AI文字起こし・会話の要約・電話メモ"
+    },
+    {
+      "type": "p",
+      "text": "IVRyの管理画面でAI文字起こしと要約を確認できます。通話後の会話・対応内容の見直しに活用してください。電話メモは件数制限なく記録できるとのことです。必要な情報の記録に活用してください。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "マイクのマーク"
+    },
+    {
+      "type": "p",
+      "text": "電話履歴一覧の着信番号の右側にあるマイクのマークは、電話に出て対応した場合や留守番電話に切り替わった場合に表示されます。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "電話対応のルール"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "美浜で対応した場合：該当の電話履歴を確認し、「対応」欄を「対応済」に変更します。",
+        "駅前で対応した場合：「対応」欄は変更不要です。",
+        "留守番電話に切り替わった場合：伝言の有無にかかわらず駅前からお客様へ折り返します。IVRyの電話履歴で留守番電話の内容やAI文字起こし・要約を確認してください。",
+        "美浜・駅前のどちらも出られなかった場合：駅前からお客様へ折り返します。"
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "電話帳登録・着信拒否設定"
+    },
+    {
+      "type": "p",
+      "text": "必要に応じてIVRyの電話帳に登録したり、特定の番号を着信拒否に設定したりできます。"
+    }
+  ]
+},
    { id:'ekimae-kimegoto', title:'フロント業務の決め事', dept:'フロント運営', hotel:'駅前', fmt:'Excel', src:'駅前　AN   決め事.xlsx', prio:'normal',
      lead:'駅前店とアネックス（AN）のサービス内容・運用ルールの違いを一覧比較したものです。',
      blocks:[
@@ -2053,6 +2138,37 @@ const DATA = [
  ]},
 
  { id:'account', title:'経理', icon:'receipt', items:[
+{
+  "id": "booking-com-receipts",
+  "title": "Booking.com予約の領収書発行",
+  "dept": "経理",
+  "hotel": "全店",
+  "facilitiesOverride": [
+    "mihama",
+    "ekimae",
+    "annex",
+    "gardens"
+  ],
+  "fmt": "連絡事項",
+  "src": "Chatworkでの業務連絡",
+  "prio": "normal",
+  "lead": "Booking.com経由の予約でお客様から領収書の依頼があった場合は、決済状況を確認してホテル側で発行します。",
+  "blocks": [
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "予約画面で決済状況を確認する",
+          "d": "現地決済か事前決済か、支払い状況を確認します。不明な場合は自己判断で発行せず、確認してください。"
+        },
+        {
+          "t": "ホテル側で領収書を発行する",
+          "d": "事前決済分は、二重発行と誤解されないよう、但し書きまたは備考欄に「Booking.com経由／事前決済分」と明記してください。"
+        }
+      ]
+    }
+  ]
+},
    { id:'receipt', title:'領収書発行手順', dept:'経理', hotel:'全店', fmt:'PDF', src:'領収書発行手順.pdf／決済履歴マニュアル.pdf', prio:'normal',
      lead:'OTA（予約サイト）経由の予約について、各サイトの管理画面から領収書を発行する手順と、システム（決済履歴画面）で発行済みかどうかを確認する手順です。',
      blocks:[
@@ -2063,7 +2179,7 @@ const DATA = [
          {t:'送信先を選択', d:'▼を押して、プリンターで印刷するかPDF形式で保存するかを選択する。'},
        ]},
        {type:'callout', kind:'info', title:'対象サイト', body:'楽天トラベル・じゃらんは管理画面から直接発行可能。booking.com／スカイチケット／一休についても、各サイトの領収書発行マニュアルURLが原本PDFにまとめられている。'},
-       {type:'callout', kind:'warn', title:'発行元の切り分け', body:'HP予約（自社サイト）分の事前決済はホテル側で領収書を発行する必要がある。OTA経由（楽天・じゃらん等）の事前決済分は、原則各サイトの管理画面から発行してもらう。'},
+       {type:'callout', kind:'warn', title:'発行元の切り分け', body:'HP予約（自社サイト）分の事前決済はホテル側で領収書を発行する必要がある。OTA経由（楽天・じゃらん等）の事前決済分は、原則各サイトの管理画面から発行してもらう。Booking.comは例外として「Booking.com予約の領収書発行」の手順に従う。'},
        {type:'h', ico:'system', text:'システム（決済履歴画面）での発行済み確認'},
        {type:'steps', items:[
          {t:'1. 日付を入力', d:'ホテルデート欄に確認したい日付を入力する。'},
@@ -2345,6 +2461,34 @@ const DATA = [
 
  { id:'agency-admin', title:'総務', icon:'briefcase', items:[
 {
+  "id": "agency-clean-timecard",
+  "title": "民泊代行清掃のタイムカード記入・確認",
+  "dept": "総務",
+  "hotel": "運営代行",
+  "facilitiesOverride": [
+    "agency"
+  ],
+  "fmt": "連絡事項",
+  "src": "Chatworkでの業務連絡",
+  "prio": "normal",
+  "lead": "民泊代行の清掃に出勤したパートスタッフは、打刻した勤務分に赤丸を付けます。",
+  "blocks": [
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "対象スタッフへの周知",
+          "d": "民泊代行清掃に出勤するパートスタッフへ、民泊勤務分の打刻箇所に赤丸を付けるよう伝えてください。"
+        },
+        {
+          "t": "25日締めの最終確認",
+          "d": "社労士への報告に向け、フロントスタッフが25日締めで赤丸の記入漏れを最終確認してください。"
+        }
+      ]
+    }
+  ]
+},
+{
   "id": "agency-petty-cash",
   "title": "消耗品費の小口現金・シーガルの振込",
   "dept": "総務",
@@ -2412,6 +2556,118 @@ function enStub(desc, notes){
   return b;
 }
 const DOC_EN = {
+"booking-com-receipts": {
+  "title": "Receipts for Booking.com Reservations",
+  "lead": "When a guest requests a receipt for a Booking.com reservation, verify payment status and issue the receipt at the hotel.",
+  "blocks": [
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Verify payment status",
+          "d": "Check the reservation to determine whether payment was made on site or in advance. If uncertain, check before issuing the receipt."
+        },
+        {
+          "t": "Issue the receipt at the hotel",
+          "d": "For prepaid bookings, enter the exact text 「Booking.com経由／事前決済分」 in the description or notes to avoid confusion about duplicate issuance."
+        }
+      ]
+    }
+  ]
+},
+"annex-ivry-forwarding": {
+  "title": "Annex Forwarded Calls: IVRy Procedures",
+  "lead": "How to review IVRy call history and handle forwarded Annex calls at Mihama and Ekimae.",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "Caller ID on the mobile phone"
+    },
+    {
+      "type": "p",
+      "text": "The number shown in the mobile call log belongs to IVRy. It is not the guest’s number."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "Review call history"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Open the IVRy dashboard",
+          "d": "Select Call History in the left menu."
+        },
+        {
+          "t": "Find the incoming call",
+          "d": "Locate the relevant entry in the call history."
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "AI transcripts, summaries and call notes"
+    },
+    {
+      "type": "p",
+      "text": "Use the IVRy dashboard to review AI transcripts and summaries after a call. Call notes are reportedly unlimited. Use them to record information as needed."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "Microphone icon"
+    },
+    {
+      "type": "p",
+      "text": "The microphone icon to the right of the incoming number appears when a call is answered or goes to voicemail."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "Call handling rules"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Mihama answered: Find the call in IVRy and mark it as handled.",
+        "Ekimae answered: Leave the status as it is.",
+        "Voicemail: Ekimae must call back whether or not the guest left a message. Review voicemail, transcripts and summaries in IVRy.",
+        "Neither location answered: Ekimae must call the guest back."
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "Contacts and call blocking"
+    },
+    {
+      "type": "p",
+      "text": "Use the IVRy contact list and block specific numbers as needed."
+    }
+  ]
+},
+"agency-clean-timecard": {
+  "title": "Time Cards for Managed Property Cleaning",
+  "lead": "Part-time staff must circle time card entries for managed property cleaning shifts in red.",
+  "blocks": [
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Inform the staff",
+          "d": "Tell part-time cleaning staff to circle the time card entries for those shifts in red."
+        },
+        {
+          "t": "Final check at the 25th cutoff",
+          "d": "Front desk staff check for missing red circles at the 25th cutoff before reporting to the labor and social insurance consultant."
+        }
+      ]
+    }
+  ]
+},
 "agency-same-day-payment":{
   "title": "Same-day Booking Payments and Receipts",
   "lead": "For same-day bookings at properties under management contract, arrange payment to Kazusa by PayPay or bank transfer rather than processing payment at the hotel.",
@@ -2735,7 +2991,7 @@ const DOC_EN = {
   'receipt': { title:'Receipt Issuance Procedure',
     lead:'The procedure for issuing receipts. Note that the issuer differs by booking route (on-site, card, HP, OTA).',
     blocks: enStub('The procedure for issuing receipts from the system, entering the addressee and note, and cautions when reissuing.',
-      ['On-site payment receipts','HP bookings (issued by the hotel)','Pre-paid card / OTA (issued via the site)','Confirming addressee/note and reissuing']) },
+      ['On-site payment receipts','HP bookings (issued by the hotel)','Prepaid card / OTA (usually issued via the site). For Booking.com, follow the separate Receipts for Booking.com Reservations procedure.','Confirming addressee/note and reissuing']) },
   'monthly': { title:'Monthly Handover',
     lead:'The handover document for monthly accounting duties.',
     blocks: enStub('The monthly accounting procedure (sales totals, closing, payment confirmation, transfers) and handover notes.',
