@@ -1,0 +1,16 @@
+name = "greenhill-manual-webhook"
+main = "webhook.mjs"
+compatibility_date = "2026-11-04"
+
+[vars]
+ENABLED = "false"
+
+[[queues.producers]]
+binding = "MANUAL_QUEUE"
+queue = "greenhill-manual-events"
+
+[[queues.consumers]]
+queue = "greenhill-manual-events"
+max_batch_size = 1
+max_retries = 5
+dead_letter_queue = "greenhill-manual-events-failed"
