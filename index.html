@@ -2180,6 +2180,41 @@ const DATA = [
  ]},
 
  { id:'agency-ops', title:'運営管理', icon:'system', items:[
+{
+  "id": "agency-same-day-payment",
+  "title": "当日予約の決済・領収書",
+  "dept": "運営管理",
+  "hotel": "運営代行",
+  "facilitiesOverride": [
+    "agency"
+  ],
+  "fmt": "連絡事項",
+  "src": "Chatworkでの業務連絡",
+  "prio": "high",
+  "lead": "運営委託を受けている民泊の当日予約は、ホテルでは決済せず、かずさへのPayPay送金または口座振込で対応します。",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "receipt",
+      "text": "当日予約の支払方法"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "対象は、運営委託を受けている民泊に入った当日予約です。",
+        "ホテルでの決済は行わないでください。",
+        "かずさへのPayPay送金、またはかずさの口座への振込を案内してください。",
+        "送金・振込先の詳細は、かずさに確認してください。"
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "crit",
+      "title": "領収書の発行に注意",
+      "body": "グリーンヒル株式会社からは領収書を発行しないでください。領収書が必要な場合は、メールで送付する対応となります。"
+    }
+  ]
+},
    { id:'agency-ops-reservation', title:'予約管理', dept:'運営管理', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
      lead:'予約管理の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
      blocks:[]},
@@ -2309,6 +2344,48 @@ const DATA = [
  ]},
 
  { id:'agency-admin', title:'総務', icon:'briefcase', items:[
+{
+  "id": "agency-petty-cash",
+  "title": "消耗品費の小口現金・シーガルの振込",
+  "dept": "総務",
+  "hotel": "運営代行",
+  "facilitiesOverride": [
+    "agency"
+  ],
+  "fmt": "連絡事項",
+  "src": "Chatworkでの業務連絡",
+  "prio": "normal",
+  "lead": "消耗品関連の支出は、パートナーズ用の小口現金から出金します。残額が少なくなったら連絡してください。",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "receipt",
+      "text": "消耗品関連の支出"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "パートナーズ用に用意する小口現金から出金してください。",
+        "小口現金が足りなくなりそうな場合は、連絡してください。"
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "info",
+      "text": "シーガルの振込に関する補足"
+    },
+    {
+      "type": "quote",
+      "text": "シーガルは清掃さんに給与と一緒に振り込みます。"
+    },
+    {
+      "type": "callout",
+      "kind": "info",
+      "title": "振込対象の確認",
+      "body": "この連絡では、給与と一緒に振り込む費用の種類は明記されていません。具体的な費用は確認のうえ対応してください。"
+    }
+  ]
+},
    { id:'agency-admin-contract', title:'契約書', dept:'総務', hotel:'運営代行', fmt:'Word', src:'（未作成）', prio:'normal',
      lead:'契約書の内容は現在準備中です。内容は追って追加します（「後からやることリスト」参照）。',
      blocks:[]},
@@ -2335,6 +2412,65 @@ function enStub(desc, notes){
   return b;
 }
 const DOC_EN = {
+"agency-same-day-payment":{
+  "title": "Same-day Booking Payments and Receipts",
+  "lead": "For same-day bookings at properties under management contract, arrange payment to Kazusa by PayPay or bank transfer rather than processing payment at the hotel.",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "receipt",
+      "text": "Payment procedure"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Applies to same-day bookings at properties under management contract.",
+        "Do not process payment at the hotel.",
+        "Ask guests to pay Kazusa by PayPay or transfer funds to Kazusa's bank account.",
+        "Confirm the payment destination details with Kazusa."
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "crit",
+      "title": "Receipts",
+      "body": "Do not issue a receipt from Green Hill Co., Ltd. If a receipt is required, it will be sent by email."
+    }
+  ]
+},
+"agency-petty-cash":{
+  "title": "Petty Cash for Consumables and Seagull Transfers",
+  "lead": "Pay consumables-related expenses from the petty cash fund designated for Partners. Report when the balance is running low.",
+  "blocks": [
+    {
+      "type": "h",
+      "ico": "receipt",
+      "text": "Consumables expenses"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Use the petty cash fund designated for Partners.",
+        "Report when the fund is likely to run short."
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "info",
+      "text": "Additional note for Seagull"
+    },
+    {
+      "type": "quote",
+      "text": "For Seagull, payment will be transferred to the cleaning staff together with their wages."
+    },
+    {
+      "type": "callout",
+      "kind": "info",
+      "title": "Confirm the expense concerned",
+      "body": "The message does not specify which expense is transferred together with wages. Confirm the expense before proceeding."
+    }
+  ]
+},
   "paid-leave-application": {
   "title": "How to Apply for Paid Leave",
   "lead": "Arrange your requested leave dates and obtain approval before submitting the form. The form records paid leave that has already been approved.",
