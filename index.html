@@ -446,6 +446,12 @@
     .sidebar { width: 94vw; }
     .facility-tabs { grid-template-columns: 1fr 1fr; }
   }
+
+  .manual-table-wrap { max-width: 100%; overflow-x: auto; margin: 16px 0 24px; }
+  .manual-table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.6; }
+  .manual-table th, .manual-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; }
+  .manual-table th { background: var(--line-soft); color: var(--ink); }
+  .manual-table td { color: var(--ink); overflow-wrap: anywhere; }
 </style>
 
 <div id="gate">
@@ -1416,6 +1422,273 @@ const DATA = [
     }
   ]
 },
+{
+  "hotel": "全店",
+  "facilitiesOverride": [
+    "ekimae",
+    "mihama",
+    "annex"
+  ],
+  "prio": "normal",
+  "id": "agoda-reservation-integration",
+  "title": "Agoda予約連携の初期設定（TM・NP連携）",
+  "dept": "ホテルシステム",
+  "fmt": "PDF",
+  "src": "Agoda_GreenHill_v2 (21) (1).pdf（2026年12月15日録画版・全5ページ）",
+  "srcUrl": "assets/manuals/agoda-integration.pdf",
+  "lead": "御坊駅前・美浜・御坊アネックスの設定担当者向けです。Agodaの予約が各館の正しい客室・食事プランに取り込まれるよう設定します。画面写真は上の原本PDFを参照してください。",
+  "blocks": [
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "数値の取り扱い",
+      "body": "以下のコード・区分値はすべて録画時点の例です。既存設定と異なる場合は登録前に担当者へ確認してください。予約サイトコード「75」と業者コード「10」は別の欄に入力します。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 01　業者確認と取り込みリスト（録画00:15〜01:23）"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "共通マスタで業者を確認",
+          "d": "「共通マスタ」のマスタ検索から「15 業者マスタ（エージェント）」を開きます。Agodaが登録済みなら業者コードと集計部門を確認します。"
+        },
+        {
+          "t": "必要な場合のみ新規追加",
+          "d": "録画の例は、業者コード「10」、業者名称「Agoda」、業者集計部門コード「1（WEB）」です。新規追加時は空き行へ入力し、F11［登録］で保存します。コード「10」が他業者に使われている場合は上書きせず管理担当者へ確認してください。"
+        },
+        {
+          "t": "WEB予約取り込みリストを開く",
+          "d": "「予約登録」→「WEB予約取り込みリスト」→右側［設定］→「予約サイトマスタ」の順に開きます。"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "作業順は「予約サイト → タイプ変換 → 予約サイトコース → 科目変換 → 検索」です。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 02　施設ごとのAgoda登録（録画01:23〜03:13）"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "XM予約サイトマスタで施設を指定",
+          "d": "変換システム「1 TM/NP連携」を確認し、施設キーを入力します。表示された施設名を確認してから、予約サイトコード「75」、名称「Agoda」を入力します。"
+        },
+        {
+          "t": "施設キーとポイント科目を照合",
+          "d": "下表の対応を確認します。"
+        },
+        {
+          "t": "その他の項目を確認して保存",
+          "d": "ポイント係数「1」、業者コード「10 Agoda」、ポイント変換区分「1 減算型（標準）」、グループ名更新区分「1 団体名または代表者（標準）」を確認します。標準プランコードは「1 プランを設定してください」です。食事条件は後の科目変換で指定します。F11［登録］で保存し、次の施設キーでも繰り返します。"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "施設",
+        "施設キー",
+        "ポイント科目コード"
+      ],
+      "rows": [
+        [
+          "グリーンヒル御坊（駅前）",
+          "0",
+          "9801 駅前ポイント"
+        ],
+        [
+          "ビジネスホテル グリーンヒル美浜",
+          "1",
+          "9802 美浜ポイント"
+        ],
+        [
+          "グリーンヒル御坊アネックス",
+          "2",
+          "9803 AXポイント"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 03　WEBの部屋タイプの対応づけ（録画03:25〜04:15）"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "タイプ変換マスタを開く",
+          "d": "「タイプ変換マスタ」の［設定］で変換システム「1」、対象施設キー、予約サイトコード「75」を指定します。「タイプコード（WEB）」の検索一覧を開き、左のXMタイプコードと右のHTタイプコードを照合します。"
+        },
+        {
+          "t": "客室名と禁煙・喫煙区分を確認",
+          "d": "下表の例を参考に、登録対象の部屋とホテル側の対応先を確認します。"
+        },
+        {
+          "t": "連携範囲を確認して登録",
+          "d": "上り連携フラグは録画では「1 在庫数を上り連携する（規定値）」です。変更が必要な場合はF11［登録］で保存します。"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "施設",
+        "WEB側の例",
+        "ホテル側の例"
+      ],
+      "rows": [
+        [
+          "御坊駅前",
+          "001-kin-single",
+          "1020 駅）禁煙シングル"
+        ],
+        [
+          "御坊駅前",
+          "002-kitsu-single",
+          "1010 駅）シングル"
+        ],
+        [
+          "美浜",
+          "01",
+          "2020 美）禁煙シングル"
+        ],
+        [
+          "御坊アネックス",
+          "002-den-single",
+          "3010 AX）シングル（電子タバコOK）"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "他サイトとの同期",
+      "body": "録画では「他の予約サイトと同期する」にチェックがあります。他サイトにも反映してよいか確認できない場合は登録を止めてください。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 04　ねっぱん！のプラン登録（録画04:45〜19:15）"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Agodaの行の予約サイトプランコードを控える",
+          "d": "対象施設のねっぱん！連動コード一覧から、予約サイト名称「Agoda」の行を探します。部屋タイプ・食事・人数を確認し、同じ行の「予約サイトプランコード」を控えます。左端の「連動コード」と取り違えないでください。例はRoom Only「25021139」です。「2名」など人数別の行には別コードがあります。"
+        },
+        {
+          "t": "予約サイトコースマスタへ登録",
+          "d": "「予約サイトコースマスタ」の［設定］で、変換システム・施設キー・「75 Agoda」を指定します。「予約サイトコースコード（WEB）」に控えた番号を入力し、コース名称にプラン名を入力します。F11［登録］後、確認画面で内容が合っていれば［はい］を選択します。施設ごとに対象コードを確認して繰り返します。"
+        },
+        {
+          "t": "登録済みコースと重複を照合",
+          "d": "同じコードが複数の客室に表示される場合があります。施設・サイト・コードが同じなら、既存名称を先に確認して重複登録を避けます。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "info",
+      "title": "アネックスのコード例",
+      "body": "検索一覧には「24977529」「25000668」「25021239」が表示されます。似た名称でも同一とは限りません。人数条件とコードの両方を確認してください。"
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 05　食事プランの割り当てと結果確認（録画07:25〜07:51／19:24〜21:19）"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "科目変換マスタでプランを選ぶ",
+          "d": "施設キー・「75 Agoda」・登録したWEBコースを指定します。「予約プランコード（ホテルシステム）」の検索一覧から、同じ施設・食事条件のプランを選択します。"
+        },
+        {
+          "t": "人数区分と対応内容を確認して保存",
+          "d": "録画の人数カウント区分は「3 大人＋子供A＋子供B」です。施設名・コース名・ホテル側プラン名を読み合わせ、F11［登録］で保存します。"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "施設",
+        "WEBコースコード",
+        "コース名",
+        "ホテル側"
+      ],
+      "rows": [
+        [
+          "御坊駅前",
+          "25021139",
+          "Room Only",
+          "1000 駅前素泊"
+        ],
+        [
+          "御坊駅前",
+          "25021148",
+          "Breakfast Plan",
+          "1100 駅前朝食付"
+        ],
+        [
+          "御坊駅前",
+          "24995168",
+          "Dinner Plan",
+          "1110 駅前夕食付"
+        ],
+        [
+          "美浜",
+          "24995079",
+          "Breakfast Plan",
+          "2100 美浜朝食付"
+        ],
+        [
+          "美浜",
+          "24995081",
+          "Dinner Plan",
+          "2110 美浜夕食付"
+        ],
+        [
+          "御坊アネックス",
+          "24977529",
+          "Room Only",
+          "3000 アネックス素泊"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "取り込みリストで未処理・失敗を確認",
+          "d": "「WEB予約取り込みリスト」へ戻り、到着日と施設範囲を確認します。最終結果は「未処理」「失敗」、予約区分は「新規予約」「変更」「キャンセル」を選び、F3［検索］を押します。"
+        },
+        {
+          "t": "初回予約の取り込みを照合",
+          "d": "初回の予約が届いたら、予約番号・施設・宿泊日・部屋・人数・食事条件を確認します。相違があれば、対象コードとエラー表示を記録し担当者へ引き継ぎます。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "該当通知なしの意味",
+      "body": "録画の検索結果は該当通知なしです。指定条件で未処理・失敗が見つからなかったという意味であり、予約の取り込み成功はまだ確認できていません。"
+    }
+  ]
+},
    { id:'fc-basic', title:'Front Creue 基本操作', dept:'ホテルシステム', hotel:'全店', fmt:'PDF', src:'Front Creue BE_基本操作マニュアル_B5.pdf', prio:'normal',
      lead:'予約管理システム「Front Creue（フロントクルー）」の操作マニュアル（メーカー提供）全体構成です。全7章、画面共通の基本操作を解説しています。',
      blocks:[
@@ -1971,13 +2244,51 @@ const DATA = [
        {type:'callout', kind:'warn', title:'経路図は未反映', body:'このシートには地図画像のみが含まれており、テキストとして抽出できる経路情報がありませんでした。実際の徒歩ルートは原本のシート（入山避難所への経路）またはGoogleマップ等で確認してください。'},
        {type:'callout', kind:'info', title:'避難先', body:'指定避難所は入山公民館（美浜店から近隣）。建物に大きな損傷がある場合や、津波浸水想定（0.9m）を超えるおそれがある場合に避難する。'},
      ]},
-   { id:'ekimae-taiou', title:'停電・台風時の対応', dept:'緊急時対応', hotel:'駅前', fmt:'Excel', src:'駅前　対応マニュアル.xlsx', prio:'normal',
+   { id:'ekimae-taiou', title:'停電・台風時の対応', dept:'緊急時対応', hotel:'駅前', fmt:'Excel', src:'駅前　対応マニュアル.xlsx／20261217152425.pdf（停電点検の復旧作業リスト）', srcUrl:'assets/manuals/power-outage-checklist.pdf', prio:'normal',
      lead:'駅前店・アネックスにおける「停電時」「台風接近時」の設備対応・復旧手順をまとめたものです。',
      blocks:[
        {type:'h', ico:'alert', text:'停電前の対応'},
        {type:'bullets', items:['電話連絡：美浜・大阪へシステムと電話が切れる旨を連絡。エレベーター会社（日本オーチスエレベーター／建物番号：75822）にも連絡','電源OFF：スタワク閉店（コーヒーマシン・製氷機）、ボイラー（どちらの号機か覚えておく）、PC（フロント・大阪共有・美浜共有）、駅前／アネックス防犯カメラモニター、CREX（クレジット機械）、ウォーターサーバー']},
        {type:'h', ico:'check', text:'停電復旧時の対応'},
        {type:'bullets', items:['電話連絡：美浜・大阪へシステム・電話の復旧を連絡。エレベーター会社にも連絡','電源ON：スタワク開店（コーヒーマシン・製氷機）、ボイラー（同じ号機の電源が入っているか確認）、PC（フロントのWi-Fi接続を確認、プリンターも含む）、大阪／美浜共有、防犯カメラモニター各種、CREX（時間がかかるため早めにON）','プリンターのWi-Fi接続が切れている場合は再起動','ウォーターサーバーは「HDT」を5秒長押しして復旧']},
+{
+  "type": "h",
+  "ico": "list",
+  "text": "停電前のチェックリスト（添付作業リスト）"
+},
+{
+  "type": "checklist",
+  "items": [
+    "美浜・大阪へ、システムと電話が切れることを連絡する。",
+    "日本オーチスエレベーターへ連絡する。建物番号は75822。",
+    "スタワク閉店時の機器の電源をOFFにする。コーヒーマシン・製氷機・コンポ。",
+    "ボイラーの電源をOFFにし、どちらのボイラーか覚えておく。",
+    "PCの電源をOFFにする。フロント・大阪共有・美浜共有。",
+    "駅前・アネックスの防犯カメラモニターの電源をOFFにする。",
+    "CREX（クレジット機械）の電源をOFFにする。",
+    "ウォーターサーバーの電源をOFFにする。"
+  ]
+},
+{
+  "type": "h",
+  "ico": "list",
+  "text": "停電復旧時のチェックリスト（添付作業リスト）"
+},
+{
+  "type": "checklist",
+  "items": [
+    "美浜・大阪へ、システムと電話が復旧したことを連絡する。",
+    "日本オーチスエレベーターへ連絡する。建物番号は75822。",
+    "スタワク開店時の機器の電源をONにする。コーヒーマシン・製氷機・コンポ。",
+    "停電前と同じ番号のボイラーの電源が入っているか確認する。",
+    "フロントPCの電源をONにし、Wi-Fiがつながっているか確認する。Wi-Fiプリンターも一緒に確認する。",
+    "大阪共有PC・美浜共有PCの電源をONにする。",
+    "駅前・アネックスの防犯カメラモニターの電源をONにする。",
+    "CREX（クレジット機械）は起動に時間がかかるため早めにONにする。",
+    "プリンターのWi-Fi接続が切れ、PCから印刷できない場合は再起動する。",
+    "ウォーターサーバーは「HDT」を5秒長押しする。"
+  ]
+},
        {type:'h', ico:'emergency', text:'台風対策（駅前）'},
        {type:'bullets', items:['307・407号室はできるだけ入れない（雨漏りの可能性）。307は浴室天井裏にシートマットを設置しているため水が溜まっていないか確認。407は雨漏り箇所不明。雨の後も再確認する','風が強い日は、客室にダクトから吹き込む場合があるため、チェックインまで複数回点検する','屋上の排水口に土が溜まっていないか確認','看板・傘立てをしまう（カフェ・ホテル）','非常用品・バッテリー（洗濯部屋の押入れ）を事務室に出しておく','1階ペットボトル置き場のネットを縛り、木枠が軽いため灰皿やイス等で重しをする（またはリネンBOXへ収納）','灰皿・机・イス（2個）・自転車を1階通路へ移動','洗濯機・乾燥機のふたを閉める']},
        {type:'h', ico:'emergency', text:'台風対策（アネックス）'},
@@ -2632,6 +2943,7 @@ const DOC_EN = {
     }
   ]
 },
+
 "booking-com-receipts": {
   "title": "Receipts for Booking.com Reservations",
   "lead": "When a guest requests a receipt for a Booking.com reservation, verify payment status and issue the receipt at the hotel.",
@@ -3127,6 +3439,302 @@ const UI = {
   }
 };
 
+DOC_EN['agoda-reservation-integration'] = {
+  "title": "Agoda Reservation Integration Setup (TM/NP)",
+  "lead": "For the setup staff at Ekimae, Mihama and Annex. Configure Agoda bookings to import into the correct rooms and meal plans. The linked five-page source PDF contains the screen images.",
+  "blocks": [
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "Codes are recording examples",
+      "body": "All codes and option values below are examples from the recording. Confirm differences from existing settings before saving. Site code 75 and agent code 10 belong in different fields."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 01 Agent setup and import list (00:15–01:23)"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Check the agent in Common Master",
+          "d": "Open Common Master → Master Search → 15 Agent Master. If Agoda is already registered, check its agent code and reporting department."
+        },
+        {
+          "t": "Add only if needed",
+          "d": "The recording uses agent code 10, name Agoda and reporting department code 1 (WEB). Enter a new agent in an empty row and save with F11. If code 10 belongs to another agent, do not overwrite it. Check with the administrator."
+        },
+        {
+          "t": "Open the WEB reservation import list",
+          "d": "Open Reservation Entry → WEB Reservation Import List → Settings on the right → Reservation Site Master."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Work in this order: Reservation Site → Type Conversion → Reservation Site Course → Account Conversion → Search."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 02 Register Agoda for each property (01:23–03:13)"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Select the property in XM Reservation Site Master",
+          "d": "Confirm conversion system 1 TM/NP Integration and enter the property key. Check the displayed property, then enter reservation site code 75 and name Agoda."
+        },
+        {
+          "t": "Match the property key and points account",
+          "d": "Use the table below."
+        },
+        {
+          "t": "Check other fields and save",
+          "d": "The recording uses points factor 1, agent code 10 Agoda, points conversion type 1 Subtract (standard), group name update type 1 Group name or representative (standard), and standard plan code 1 Please set a plan. Meal conditions are set later in account conversion. Save with F11 and repeat for the next property."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Property",
+        "Property key",
+        "Points account code"
+      ],
+      "rows": [
+        [
+          "Gobo Ekimae",
+          "0",
+          "9801 Ekimae Points"
+        ],
+        [
+          "Mihama",
+          "1",
+          "9802 Mihama Points"
+        ],
+        [
+          "Gobo Annex",
+          "2",
+          "9803 AX Points"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 03 Match WEB room types (03:25–04:15)"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Open Type Conversion Master settings",
+          "d": "Specify conversion system 1, the property key and reservation site code 75. Open the WEB type code search and compare the XM type code on the left with the HT type code on the right."
+        },
+        {
+          "t": "Check room names and smoking status",
+          "d": "Use the examples below to match the correct hotel room type."
+        },
+        {
+          "t": "Check integration scope and save",
+          "d": "The recording uses upload flag 1 Upload inventory (default). Save required changes with F11."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Property",
+        "WEB example",
+        "Hotel example"
+      ],
+      "rows": [
+        [
+          "Gobo Ekimae",
+          "001-kin-single",
+          "1020 Non-smoking single"
+        ],
+        [
+          "Gobo Ekimae",
+          "002-kitsu-single",
+          "1010 Single"
+        ],
+        [
+          "Mihama",
+          "01",
+          "2020 Non-smoking single"
+        ],
+        [
+          "Gobo Annex",
+          "002-den-single",
+          "3010 Single (electronic cigarettes permitted)"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "Syncing other booking sites",
+      "body": "The recording has Sync with other reservation sites checked. Stop before saving if you cannot confirm that the change may also be applied to other sites."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 04 Register Neppan plans (04:45–19:15)"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Copy the reservation site plan code from the Agoda row",
+          "d": "In the property’s Neppan linkage code list, find the Agoda row. Check room type, meal and occupancy, then copy the Reservation Site Plan Code in that row. Do not confuse it with the Linkage Code at the far left. The Room Only example is 25021139. Rows for two guests or other occupancies have different codes."
+        },
+        {
+          "t": "Register in Reservation Site Course Master",
+          "d": "Open Settings and specify the conversion system, property key and 75 Agoda. Enter the copied number in Reservation Site Course Code (WEB) and enter the plan name as the course name. Press F11, verify the confirmation screen and select Yes. Repeat after checking each property’s codes."
+        },
+        {
+          "t": "Check existing courses for duplicates",
+          "d": "The same code may appear for several rooms. If property, site and code match, check the existing name first and avoid duplicate registration."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "info",
+      "title": "Annex code examples",
+      "body": "The search list includes 24977529, 25000668 and 25021239. Similar names do not necessarily refer to the same plan. Check both occupancy conditions and codes."
+    },
+    {
+      "type": "h",
+      "ico": "list",
+      "text": "STEP 05 Assign meal plans and verify results (07:25–07:51 / 19:24–21:19)"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Select the hotel plan in Account Conversion Master",
+          "d": "Specify the property key, 75 Agoda and the registered WEB course. Search Reservation Plan Code (Hotel System) and select the plan with the same property and meal conditions."
+        },
+        {
+          "t": "Verify the guest count and mappings, then save",
+          "d": "The recording uses guest count type 3 Adults + Child A + Child B. Read back the property, course name and hotel plan before saving with F11."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Property",
+        "WEB course code",
+        "Course name",
+        "Hotel plan"
+      ],
+      "rows": [
+        [
+          "Gobo Ekimae",
+          "25021139",
+          "Room Only",
+          "1000 Ekimae Room Only"
+        ],
+        [
+          "Gobo Ekimae",
+          "25021148",
+          "Breakfast Plan",
+          "1100 Ekimae Breakfast"
+        ],
+        [
+          "Gobo Ekimae",
+          "24995168",
+          "Dinner Plan",
+          "1110 Ekimae Dinner"
+        ],
+        [
+          "Mihama",
+          "24995079",
+          "Breakfast Plan",
+          "2100 Mihama Breakfast"
+        ],
+        [
+          "Mihama",
+          "24995081",
+          "Dinner Plan",
+          "2110 Mihama Dinner"
+        ],
+        [
+          "Gobo Annex",
+          "24977529",
+          "Room Only",
+          "3000 Annex Room Only"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Search the import list for unprocessed and failed messages",
+          "d": "Return to WEB Reservation Import List. Check the arrival date and property range. Select Unprocessed and Failed as final results, and New Reservation, Change and Cancellation as reservation types. Press F3 Search."
+        },
+        {
+          "t": "Verify the first imported reservation",
+          "d": "When the first booking arrives, check the reservation number, property, stay dates, room, guests and meal conditions. Record mismatches, the affected codes and error messages, and hand them over to the person in charge."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "No matching notifications does not confirm success",
+      "body": "The recording returned no matching notifications. This only means that no unprocessed or failed messages matched the search. Successful reservation import had not yet been verified."
+    }
+  ]
+};
+DOC_EN['ekimae-taiou'].blocks.push(...[
+  {
+    "type": "h",
+    "ico": "list",
+    "text": "Pre-outage checklist (attached work list)"
+  },
+  {
+    "type": "checklist",
+    "items": [
+      "Tell Mihama and Osaka that the system and telephone will be disconnected.",
+      "Contact Nippon Otis Elevator. Building number 75822.",
+      "Switch off the Sta-waku closing equipment: coffee machine, ice maker and stereo system.",
+      "Switch off the boiler and remember which boiler was used.",
+      "Switch off the front desk, Osaka shared and Mihama shared PCs.",
+      "Switch off the Ekimae and Annex security camera monitors.",
+      "Switch off CREX (credit card terminal).",
+      "Switch off the water dispenser."
+    ]
+  },
+  {
+    "type": "h",
+    "ico": "list",
+    "text": "Restoration checklist (attached work list)"
+  },
+  {
+    "type": "checklist",
+    "items": [
+      "Tell Mihama and Osaka that the system and telephone have been restored.",
+      "Contact Nippon Otis Elevator. Building number 75822.",
+      "Switch on the Sta-waku opening equipment: coffee machine, ice maker and stereo system.",
+      "Check that the same numbered boiler as before the outage is powered on.",
+      "Switch on the front desk PC and check Wi-Fi connectivity, including the Wi-Fi printer.",
+      "Switch on the Osaka shared and Mihama shared PCs.",
+      "Switch on the Ekimae and Annex security camera monitors.",
+      "Switch on CREX early because startup takes time.",
+      "Restart the printer if Wi-Fi is disconnected and printing from the PC fails.",
+      "Press and hold HDT on the water dispenser for five seconds."
+    ]
+  }
+]);
+DOC_EN['ekimae-taiou'].title = 'Power Outage and Typhoon Response';
 /* ============ State & resolvers ============ */
 let LANG = 'ja';
 const prioCls = { high:'prio-high', mid:'prio-mid', normal:'prio-norm' };
@@ -3481,6 +4089,16 @@ function renderDoc(group, it){
       h += '<div class="phrases">';
       bl.items.forEach(p => h += '<div class="phrase"><div class="p-ja">'+escapeHtml(p.ja)+'</div><div class="p-en">'+escapeHtml(p.en)+'</div><div class="p-kana">'+escapeHtml(p.kana)+'</div></div>');
       h += '</div>';
+    } else if(bl.type==='table'){
+      h += '<div class="manual-table-wrap" role="region" tabindex="0" aria-label="'+(LANG==='en'?'Code mapping table':'コード対応表')+'"><table class="manual-table"><thead><tr>';
+      bl.columns.forEach(label => h += '<th scope="col">'+escapeHtml(label)+'</th>');
+      h += '</tr></thead><tbody>';
+      bl.rows.forEach(row => {
+        h += '<tr>';
+        row.forEach(value => h += '<td>'+escapeHtml(value)+'</td>');
+        h += '</tr>';
+      });
+      h += '</tbody></table></div>';
     } else if(bl.type==='contacts'){
       h += '<div class="contacts">';
       bl.items.forEach(c => h += '<div class="contact"><span class="ci">'+IC.phone+'</span><span class="cn">'+escapeHtml(c.label)+'</span><span class="cnum">'+escapeHtml(c.num)+'</span></div>');
