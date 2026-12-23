@@ -1375,6 +1375,47 @@ const DATA = [
  ]},
 
  { id:'system', title:'ホテルシステム', icon:'system', items:[
+{
+  "hotel": "全店",
+  "facilitiesOverride": [
+    "ekimae",
+    "mihama",
+    "annex",
+    "gardens"
+  ],
+  "prio": "normal",
+  "id": "rakuten-stopped-plan-cleanup",
+  "title": "楽天トラベル：停止中プランの削除",
+  "dept": "ホテルシステム",
+  "fmt": "連絡事項",
+  "src": "Chatworkでの業務連絡",
+  "lead": "停止中プランでも、予約が入っている間は削除できません。該当する予約がすべて終了したら削除してください。",
+  "blocks": [
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "プラン延長時の注意",
+      "body": "削除できずに残っているプランは、停止中でもプラン延長時に販売されてしまうことがあります。"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "停止中プランの予約状況を確認する",
+          "d": "対象プランに入っている予約が終了しているかを確認します。"
+        },
+        {
+          "t": "予約終了後にプランを削除する",
+          "d": "対象プランの予約がすべて終了し、削除可能になったら削除します。"
+        },
+        {
+          "t": "プラン延長時に残っている停止中プランも確認する",
+          "d": "予約が残っていて削除できないプランがある場合は、延長により販売されていないか確認します。"
+        }
+      ]
+    }
+  ]
+},
    { id:'fc-basic', title:'Front Creue 基本操作', dept:'ホテルシステム', hotel:'全店', fmt:'PDF', src:'Front Creue BE_基本操作マニュアル_B5.pdf', prio:'normal',
      lead:'予約管理システム「Front Creue（フロントクルー）」の操作マニュアル（メーカー提供）全体構成です。全7章、画面共通の基本操作を解説しています。',
      blocks:[
@@ -1443,6 +1484,12 @@ const DATA = [
      blocks:[
        {type:'h', ico:'calendar', text:'プラン延長処理（年4回）'},
        {type:'bullets', items:['3月に12月末まで売出（年末年始休みを検討）','6月に3月末まで売出','9月に6月末まで売出（GW繁忙期料金を検討）','12月に9月末まで売出（夏休み繁忙期料金を検討）']},
+{
+  "type": "callout",
+  "kind": "warn",
+  "title": "楽天トラベルの停止中プラン",
+  "body": "予約が残っている停止中プランは削除できず、延長時に再販売されることがあります。予約終了後に削除してください。詳細は「楽天トラベル：停止中プランの削除」を参照。"
+},
        {type:'h', ico:'system', text:'サイトごとの延長操作'},
        {type:'bullets', items:[
          '楽天：各部屋タイプで「在庫」→「延長」→該当期間入力→基本料金設定へ→0円→日別設定へ→確定画面へ→販売開始',
@@ -2556,6 +2603,35 @@ function enStub(desc, notes){
   return b;
 }
 const DOC_EN = {
+"rakuten-stopped-plan-cleanup":{
+  "title": "Rakuten Travel: Deleting Stopped Plans",
+  "lead": "Plans with existing reservations cannot be deleted even when stopped. Delete them after all associated stays have ended.",
+  "blocks": [
+    {
+      "type": "callout",
+      "kind": "warn",
+      "title": "Check plans when extending sales periods",
+      "body": "A stopped plan that remains undeleted may go on sale again when the plan period is extended."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "t": "Check reservations for stopped plans",
+          "d": "Check whether all reservations associated with the plan have ended."
+        },
+        {
+          "t": "Delete after the reservations have ended",
+          "d": "Delete the plan once all associated stays are over and deletion is possible."
+        },
+        {
+          "t": "Review stopped plans during extensions",
+          "d": "If a plan cannot yet be deleted, check that extending the period has not put it back on sale."
+        }
+      ]
+    }
+  ]
+},
 "booking-com-receipts": {
   "title": "Receipts for Booking.com Reservations",
   "lead": "When a guest requests a receipt for a Booking.com reservation, verify payment status and issue the receipt at the hotel.",
@@ -3611,3 +3687,4 @@ const GATE_PASSWORD = '2026'; // ここを変更すればパスワードを差�
   pw.focus();
 })();
 </script>
+
